@@ -63,6 +63,7 @@ import {
   formatEnumLabel,
   tokenizeExpression,
 } from "@/lib/utils/formatter";
+import type { IMetric } from "@/types/agreement";
 import type { IComplianceState } from "@/types/compliance";
 import type {
   IComplianceChartFocusedPoint,
@@ -72,6 +73,7 @@ import type {
 
 export function TimelineChart({
   series,
+  metrics,
   range,
   validity,
   threshold,
@@ -79,6 +81,7 @@ export function TimelineChart({
   onZoom,
 }: {
   series: { name: string; data: IComplianceChartPoint[] }[];
+  metrics: IMetric[];
   range: { from: Date; to: Date };
   validity: { initial: Date; end: Date };
   threshold: { value: number; comparator: string };
@@ -323,6 +326,7 @@ export function TimelineChart({
           <EvidencesPopover
             point={point}
             member={inspected}
+            metrics={metrics}
             getState={getState}
             onClose={onClose}
           />
@@ -444,11 +448,13 @@ const BOTTOM_LEGEND_OFFSET = 43;
 function EvidencesPopover({
   point,
   member,
+  metrics,
   getState,
   onClose,
 }: {
   point: IComplianceChartFocusedPoint;
   member: IComplianceChartMember;
+  metrics: IMetric[];
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
   onClose: () => void;
 }) {
@@ -536,13 +542,12 @@ function EvidencesPopover({
               onValueChange={setOpenMetric}
             >
               {result.data.metrics.map((metric) => (
-                <AccordionItem
-                  key={metric.metricName}
-                  value={metric.metricName}
-                >
+                <AccordionItem key={metric.metricName} value={metric.metricName}>
                   <AccordionTrigger className="items-center gap-2 py-2">
                     <span className="flex-1">
-                      {breakOnUnderscore(metric.metricName)}
+                      {metrics.find(
+                        ({ metricName }) => metricName === metric.metricName,
+                      )?.info.title ?? breakOnUnderscore(metric.metricName)}
                     </span>
                     <Badge variant="secondary">
                       {metric.value ?? metric.status}
