@@ -51,6 +51,7 @@ export function AgreementVersionSignatures({
   compliance,
   getState,
   onZoom,
+  showIdentifiers,
 }: {
   groupedSignatures: Map<string, ISignature[]>;
   timezone: string;
@@ -60,6 +61,7 @@ export function AgreementVersionSignatures({
   compliance: Promise<Result<IComplianceData>>;
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
   onZoom: (range: { from: Date; to: Date }) => void;
+  showIdentifiers: boolean;
 }) {
   return (
     <Accordion type="single" collapsible>
@@ -96,6 +98,7 @@ export function AgreementVersionSignatures({
                 compliance={compliance}
                 getState={getState}
                 onZoom={onZoom}
+                showIdentifiers={showIdentifiers}
               />
             </AccordionContent>
           </AccordionItem>
@@ -116,6 +119,7 @@ function GuaranteeDetails({
   compliance,
   getState,
   onZoom,
+  showIdentifiers,
 }: {
   signatures: ISignature[];
   guaranteeName: string;
@@ -127,6 +131,7 @@ function GuaranteeDetails({
   compliance: Promise<Result<IComplianceData>>;
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
   onZoom: (range: { from: Date; to: Date }) => void;
+  showIdentifiers: boolean;
 }) {
   const [selectedMetric, setSelectedMetric] = useState<string | null>(null);
   const [metricsOpen, setMetricsOpen] = useState(false);
@@ -135,6 +140,7 @@ function GuaranteeDetails({
       <GuaranteeInfo
         info={signatures[0].guarantee.info}
         guaranteeName={guaranteeName}
+        showIdentifier={showIdentifiers}
       />
       <SignatureObjective
         guarantee={signatures[0].guarantee}
@@ -164,6 +170,7 @@ function GuaranteeDetails({
           setMetricsOpen(open);
           if (!open) setSelectedMetric(null);
         }}
+        showIdentifiers={showIdentifiers}
       />
     </>
   );
@@ -172,9 +179,11 @@ function GuaranteeDetails({
 function GuaranteeInfo({
   info,
   guaranteeName,
+  showIdentifier,
 }: {
   info: IGuarantee["info"];
   guaranteeName: string;
+  showIdentifier: boolean;
 }) {
   return (
     <div className="flex flex-col gap-1 border-l-2 pl-3 text-sm">
@@ -189,10 +198,12 @@ function GuaranteeInfo({
           <span className="text-muted-foreground">Example:</span> {info.example}
         </p>
       )}
-      <p>
-        <span className="text-muted-foreground">Identifier:</span>{" "}
-        {breakOnUnderscore(guaranteeName)}
-      </p>
+      {showIdentifier && (
+        <p>
+          <span className="text-muted-foreground">Identifier:</span>{" "}
+          {breakOnUnderscore(guaranteeName)}
+        </p>
+      )}
     </div>
   );
 }
@@ -244,8 +255,11 @@ function SignatureExpression({
 }) {
   const expression = guarantee.numericExpression;
   const tokens = tokenizeExpression(expression);
-  const metricNames = new Map(
-    guarantee.metrics.map((metric, index) => [metric.metricName, index + 1]),
+  const metrics = new Map(
+    guarantee.metrics.map((metric, index) => [
+      metric.metricName,
+      { index: index + 1, title: metric.info.title },
+    ]),
   );
   return (
     <div className="flex items-center gap-4">
@@ -254,7 +268,8 @@ function SignatureExpression({
           <span>{expression}</span>
         ) : (
           tokens.map((token, index) => {
-            return metricNames.has(token) ? (
+            const metric = metrics.get(token);
+            return metric ? (
               <Button
                 variant={selectedMetric === token ? "default" : "primarySoft"}
                 size="sm"
@@ -263,10 +278,8 @@ function SignatureExpression({
                   onMetricSelected(selectedMetric === token ? null : token);
                 }}
               >
-                <span className="@2xl/main:hidden">
-                  M{metricNames.get(token)}
-                </span>
-                <span className="hidden @2xl/main:inline">{token}</span>
+                <span className="@2xl/main:hidden">M{metric.index}</span>
+                <span className="hidden @2xl/main:inline">{metric.title}</span>
               </Button>
             ) : (
               <span className="text-lg" key={index}>

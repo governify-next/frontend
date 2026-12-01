@@ -125,6 +125,7 @@ function ComplianceCharts({
           </CardHeader>
           <CardContent className="flex-1">
             <TimelineChart
+              metrics={signatures[0].guarantee.metrics}
               getState={getState}
               onZoom={onZoom}
               range={range}

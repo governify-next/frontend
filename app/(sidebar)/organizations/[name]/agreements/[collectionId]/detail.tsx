@@ -29,6 +29,7 @@ export function AgreementDetail({
   roles,
   permissions,
   grafanaUrl,
+  showIdentifiers,
 }: {
   orgName: string;
   collection: IAgreementCollectionWithActions;
@@ -40,6 +41,7 @@ export function AgreementDetail({
   roles: IRole[];
   permissions: ICollectionPermissions | null;
   grafanaUrl: string | null;
+  showIdentifiers: boolean;
 }) {
   const [isNavigating, startTransition] = useTransition();
   const [, setSearchParams] = useQueryStates(agreementVersionSearchParams);
@@ -108,6 +110,7 @@ export function AgreementDetail({
           getState={getState}
           startTransition={startTransition}
           onZoom={onZoom}
+          showIdentifiers={showIdentifiers}
         />
       </div>
     </div>

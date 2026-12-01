@@ -66,6 +66,7 @@ export function AgreementVersionInfo({
   getState,
   startTransition,
   onZoom,
+  showIdentifiers,
 }: {
   collection: IAgreementCollectionWithActions;
   version: IAgreementVersion;
@@ -77,6 +78,7 @@ export function AgreementVersionInfo({
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
   startTransition: TransitionStartFunction;
   onZoom: (range: { from: Date; to: Date }) => void;
+  showIdentifiers: boolean;
 }) {
   const router = useRouter();
   const [, setSearchParams] = useQueryStates(agreementVersionSearchParams);
@@ -308,6 +310,7 @@ export function AgreementVersionInfo({
               compliance={compliance}
               getState={getState}
               onZoom={onZoom}
+              showIdentifiers={showIdentifiers}
             />
           </CardContent>
         </div>

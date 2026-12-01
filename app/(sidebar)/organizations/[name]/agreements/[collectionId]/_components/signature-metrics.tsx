@@ -27,11 +27,13 @@ export function SignatureMetrics({
   selectedMetric,
   open,
   onOpenChange,
+  showIdentifiers,
 }: {
   signatures: ISignature[];
   selectedMetric: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  showIdentifiers: boolean;
 }) {
   const [selectedSignatureId, setSelectedSignatureId] = useState<string>(
     signatures[0].signatureId,
@@ -103,6 +105,7 @@ export function SignatureMetrics({
             index={index + 1}
             key={metric.metricName}
             selected={selectedMetric === metric.metricName}
+            showIdentifier={showIdentifiers}
           />
         ))}
       </CollapsibleContent>
@@ -114,10 +117,12 @@ function MetricCard({
   metric,
   index,
   selected,
+  showIdentifier,
 }: {
   metric: IMetric;
   selected: boolean;
   index: number;
+  showIdentifier: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -146,7 +151,7 @@ function MetricCard({
       )}
     >
       <CardHeader className="flex items-center justify-between">
-        {breakOnUnderscore(metric.metricName)}
+        <span className="font-medium">{metric.info.title}</span>
         <div className="flex items-center gap-1">
           <Badge variant="secondary" className="@2xl/main:hidden">
             M{index}
@@ -157,6 +162,7 @@ function MetricCard({
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
+        <span className="text-muted-foreground">{metric.info.description}</span>
         <div
           className={cn(
             "flex",
@@ -201,6 +207,18 @@ function MetricCard({
             </Button>
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col gap-3">
+            {showIdentifier && (
+              <div className="flex items-baseline gap-2">
+                <span className="text-muted-foreground">Identifier: </span>
+                <span>{breakOnUnderscore(metric.metricName)}</span>
+              </div>
+            )}
+            {metric.info.example && (
+              <div className="flex items-baseline gap-2">
+                <span className="text-muted-foreground">Example: </span>
+                <span>{metric.info.example}</span>
+              </div>
+            )}
             <div className="flex items-baseline gap-2">
               <span className="text-muted-foreground">Fetchers: </span>
               <span>{breakOnUnderscore(fetcherIds)}</span>

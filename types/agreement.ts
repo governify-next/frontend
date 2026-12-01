@@ -6,13 +6,15 @@ export interface IWindow {
   anchorDate: Date;
 }
 
+export interface IInfo {
+  title: string;
+  description: string;
+  example: string;
+}
+
 export interface IGuarantee {
   name: string;
-  info: {
-    title: string;
-    description: string;
-    example: string;
-  };
+  info: IInfo;
   numericExpression: string;
   comparator: string;
   threshold: number;
@@ -23,6 +25,7 @@ export interface IGuarantee {
 
 export interface IMetric {
   metricName: string;
+  info: IInfo;
   metricConfig: {
     event: {
       eventId: string;

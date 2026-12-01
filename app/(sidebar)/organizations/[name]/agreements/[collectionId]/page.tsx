@@ -15,6 +15,8 @@ import { loadAgreementVersionSearchParams } from "./search-params";
 import { SearchParams } from "nuqs/server";
 import { CalculationState, ITask } from "@/types/agreement";
 import { getDefaultComplianceRange } from "@/lib/utils/validity";
+import { getCurrentUser } from "@/lib/auth/session";
+import { SystemRole } from "@/types/user";
 
 export default async function AgreementDetailPage({
   params,
@@ -34,13 +36,13 @@ export default async function AgreementDetailPage({
     `/organizations/${name}/agreements/${collectionId}`,
   );
 
-  const [collectionResult, organizationResult, adminResult] = await Promise.all(
-    [
+  const [collectionResult, organizationResult, adminResult, currentUserResult] =
+    await Promise.all([
       getAgreementCollection(orgName, collectionId),
       getOrganization(orgName),
       isUserAdminOfOrganization(orgName),
-    ],
-  );
+      getCurrentUser(),
+    ]);
 
   if (!collectionResult.ok) {
     return (
@@ -160,6 +162,12 @@ export default async function AgreementDetailPage({
         grafanaDashboardResult.ok
           ? grafanaDashboardResult.data.grafanaUrl
           : null
+      }
+      showIdentifiers={
+        currentUserResult.ok &&
+        [SystemRole.ADMIN, SystemRole.SUPERADMIN].includes(
+          currentUserResult.data.systemRole,
+        )
       }
     />
   );
