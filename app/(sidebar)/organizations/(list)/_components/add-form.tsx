@@ -50,7 +50,7 @@ export function CreateOrganizationDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add organization</DialogTitle>
+          <DialogTitle>Add new organization</DialogTitle>
           <DialogDescription>
             Register a new organization and describe what it does.
           </DialogDescription>

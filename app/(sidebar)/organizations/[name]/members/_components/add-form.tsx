@@ -44,7 +44,7 @@ export function AddMemberDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add member</DialogTitle>
+          <DialogTitle>Add new member</DialogTitle>
           <DialogDescription>
             Enter the username of the user you want to add to this organization.
           </DialogDescription>

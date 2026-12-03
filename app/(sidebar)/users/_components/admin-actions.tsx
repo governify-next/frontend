@@ -34,7 +34,7 @@ export function UsersAdminActions({
     <>
       <Button onClick={() => setCreateOpen(true)}>
         <Plus />
-        Add user
+        New user
       </Button>
       <CreateUserDialog
         open={createOpen}

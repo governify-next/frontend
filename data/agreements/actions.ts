@@ -9,6 +9,7 @@ import {
   ITask,
 } from "@/types/agreement";
 import { IComplianceState } from "@/types/compliance";
+import { getScopes } from "@/data/scopes/fetch";
 
 export const toggleAutomaticTrackingForVersion = async (
   enabled: boolean,
@@ -33,6 +34,28 @@ export const toggleAutomaticTrackingForVersion = async (
     ok: true,
     data: [...consolidatedResult.data, ...evolutiveResult.data],
   };
+};
+
+export const createAgreementCollection = async (
+  orgName: string,
+  payload: IAgreementCollectionPayload,
+): Promise<Result<IAgreementCollection>> => {
+  const scopesResult = await getScopes(orgName);
+  if (!scopesResult.ok) return scopesResult;
+
+  const rootScope = scopesResult.data[0];
+  if (!rootScope) {
+    return {
+      ok: false,
+      error: "The organization needs a scope before creating agreements.",
+      status: 400,
+    };
+  }
+
+  return await apiFetcher<IAgreementCollection>(
+    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/scopes/${encodeURIComponent(rootScope._id)}/agreementCollections`,
+    { method: "POST", body: { ...payload, fields: [] } },
+  );
 };
 
 export const updateAgreementCollection = async (

@@ -30,7 +30,7 @@ export function AddRoleDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add role</DialogTitle>
+          <DialogTitle>Add new role</DialogTitle>
           <DialogDescription>
             Define a new role that can be assigned to the organization members.
           </DialogDescription>
