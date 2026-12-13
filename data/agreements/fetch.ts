@@ -1,6 +1,7 @@
 import { bootEnv } from "../../lib/bootConfig";
 import {
   IAgreementCollectionWithActions,
+  IAgreementTemplate,
   IAgreementVersion,
   ICollectionPermissions,
   ISignature,
@@ -146,6 +147,13 @@ export const getCollectionPermissions = async (
 ) => {
   return await apiFetcher<ICollectionPermissions>(
     `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/agreementCollections/${encodeURIComponent(agColId)}/permissions`,
+    { method: "GET" },
+  );
+};
+
+export const getAgreementTemplates = async (orgName: string) => {
+  return await apiFetcher<IAgreementTemplate[]>(
+    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/agreementTemplates?includePublicFromOthers=true`,
     { method: "GET" },
   );
 };

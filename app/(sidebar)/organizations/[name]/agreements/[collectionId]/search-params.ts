@@ -33,7 +33,9 @@ export const agreementVersionSearchParams = {
   refresh: parseAsStringLiteral(REFRESH_OPTIONS).withDefault("15m"),
 };
 const loadSearchParams = createLoader(agreementVersionSearchParams);
-const serialize = createSerializer(agreementVersionSearchParams);
+export const serializeAgreementVersionSearchParams = createSerializer(
+  agreementVersionSearchParams,
+);
 
 export const loadAgreementVersionSearchParams = async (
   searchParams: Promise<SearchParams>,
@@ -41,7 +43,13 @@ export const loadAgreementVersionSearchParams = async (
 ) => {
   const params = loadSearchParams(await searchParams);
   if (params.from && params.to && params.from >= params.to) {
-    redirect(serialize(pathname, { ...params, from: null, to: null }));
+    redirect(
+      serializeAgreementVersionSearchParams(pathname, {
+        ...params,
+        from: null,
+        to: null,
+      }),
+    );
   }
   return params;
 };

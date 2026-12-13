@@ -46,9 +46,9 @@ export function CreateAgreementDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add new agreement</DialogTitle>
+          <DialogTitle>Create a new agreement</DialogTitle>
           <DialogDescription>
-            Register a new agreement and describe what it covers.
+            Describe its basic details and what it covers.
           </DialogDescription>
         </DialogHeader>
 

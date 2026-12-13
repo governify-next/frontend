@@ -37,8 +37,8 @@ export function Page({
         className="flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         <div className="@container/main flex flex-1 flex-col gap-2">
-          <div className="flex flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-6 md:pb-6">
-            <div className="px-4 lg:px-6">{children}</div>
+          <div className="flex flex-1 flex-col gap-4 pt-4 pb-4 md:gap-6 md:pt-6 md:pb-6">
+            <div className="flex flex-1 flex-col px-4 lg:px-6">{children}</div>
           </div>
         </div>
       </div>

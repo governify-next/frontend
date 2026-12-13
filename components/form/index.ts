@@ -12,7 +12,7 @@ import { ToggleGroupField } from "./toggle-group-field";
 import { SwitchField } from "./switch-field";
 import { ColorField } from "./color-field";
 
-export const { useAppForm } = createFormHook({
+export const { useAppForm, withForm } = createFormHook({
   fieldContext,
   formContext,
   fieldComponents: {

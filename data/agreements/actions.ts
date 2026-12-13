@@ -5,7 +5,9 @@ import { apiFetcher, type Result } from "@/lib/utils/fetcher";
 import {
   IAgreementCollection,
   IAgreementCollectionPayload,
+  IAgreementVersionPayload,
   ICollectionPermissions,
+  IExpandedGuarantee,
   ITask,
 } from "@/types/agreement";
 import { IComplianceState } from "@/types/compliance";
@@ -130,5 +132,27 @@ export const updateCollectionPermissions = async (
   return await apiFetcher<ICollectionPermissions>(
     `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/agreementCollections/${encodeURIComponent(collectionId)}/permissions`,
     { method: "PUT", body: permissions },
+  );
+};
+
+export const getExpandedAgreementTemplate = async (
+  orgId: string,
+  agreementTemplateId: string,
+) => {
+  return await apiFetcher<{ guarantees: IExpandedGuarantee[] }>(
+    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgId)}/agreementTemplates/${encodeURIComponent(agreementTemplateId)}?expand=true`,
+    { method: "GET" },
+  );
+};
+
+export const createAgreementVersion = async (
+  orgName: string,
+  scopeId: string,
+  collectionId: string,
+  payload: IAgreementVersionPayload,
+) => {
+  return await apiFetcher<{ versionNumber: number }>(
+    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/scopes/${encodeURIComponent(scopeId)}/agreementCollections/${encodeURIComponent(collectionId)}/agreementVersions`,
+    { method: "POST", body: payload },
   );
 };

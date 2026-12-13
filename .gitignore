@@ -43,7 +43,5 @@ yarn-error.log*
 next-env.d.ts
 
 # local ai config
-.scratch/
 CLAUDE.md
 .claude/
-docs/
