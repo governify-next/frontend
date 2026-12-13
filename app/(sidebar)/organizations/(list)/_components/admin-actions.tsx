@@ -30,7 +30,7 @@ export function OrganizationsAdminActions() {
     <>
       <Button onClick={() => setCreateOpen(true)}>
         <Plus />
-        Add organization
+        New organization
       </Button>
       <CreateOrganizationDialog
         open={createOpen}

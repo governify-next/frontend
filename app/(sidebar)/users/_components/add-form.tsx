@@ -53,7 +53,7 @@ export function CreateUserDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add user</DialogTitle>
+          <DialogTitle>Add new user</DialogTitle>
           <DialogDescription>
             Create a new account and choose what it can access.
           </DialogDescription>

@@ -1,4 +1,5 @@
 export interface IOrganization {
+  _id: string;
   name: string;
   displayName?: string;
   description: string;

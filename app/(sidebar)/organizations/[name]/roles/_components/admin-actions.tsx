@@ -29,7 +29,7 @@ export function RolesAdminActions({ orgName }: { orgName: string }) {
     <>
       <Button onClick={() => setCreateOpen(true)}>
         <Plus />
-        Add role
+        New role
       </Button>
       <AddRoleDialog
         open={createOpen}

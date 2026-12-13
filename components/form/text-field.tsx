@@ -2,7 +2,8 @@
 
 import type { ChangeEvent, ComponentProps, ReactNode } from "react";
 import { useFieldContext } from "./context";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError } from "@/components/ui/field";
+import { FormFieldLabel } from "./form-field-label";
 import { Input } from "@/components/ui/input";
 import {
   InputGroup,
@@ -12,6 +13,7 @@ import {
 
 export function TextField({
   label,
+  required,
   icon,
   autoComplete = "off",
   ...inputProps
@@ -26,13 +28,16 @@ export function TextField({
     onChange: (e: ChangeEvent<HTMLInputElement>) =>
       field.handleChange(e.target.value),
     "aria-invalid": isInvalid,
+    "aria-required": required,
     autoComplete,
     ...inputProps,
   };
 
   return (
     <Field data-invalid={isInvalid}>
-      <FieldLabel htmlFor={field.name}>{label}</FieldLabel>
+      <FormFieldLabel htmlFor={field.name} required={required}>
+        {label}
+      </FormFieldLabel>
       {icon ? (
         <InputGroup data-disabled={inputProps.disabled}>
           <InputGroupAddon>{icon}</InputGroupAddon>

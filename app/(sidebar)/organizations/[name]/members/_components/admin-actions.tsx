@@ -29,7 +29,7 @@ export function MembersAdminActions({ orgName }: { orgName: string }) {
     <>
       <Button onClick={() => setCreateOpen(true)}>
         <Plus />
-        Add member
+        New member
       </Button>
       <AddMemberDialog
         open={createOpen}

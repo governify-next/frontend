@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@date-fns/tz": "^1.5.0",
     "@influxdata/influxdb3-client": "2.4.0",
     "@radix-ui/react-slot": "^1.2.4",
     "@tanstack/react-form": "^1.33.0",

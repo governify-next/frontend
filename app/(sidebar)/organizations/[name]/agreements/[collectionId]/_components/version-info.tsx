@@ -11,6 +11,7 @@ import {
   Globe,
   Minus,
   PlayIcon,
+  Plus,
   PowerOff,
 } from "lucide-react";
 
@@ -44,7 +45,8 @@ import {
   toggleAutomaticTrackingForVersion,
 } from "@/data/agreements/actions";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { TransitionStartFunction, useState } from "react";
 import { cn } from "@/lib/utils/cn";
@@ -53,7 +55,10 @@ import { ManualStatesDialog } from "./manual-states-dialog";
 import { AgreementVersionSignatures } from "./signatures";
 import { Result } from "@/lib/utils/fetcher";
 import { IComplianceData, IComplianceState } from "@/types/compliance";
-import { agreementVersionSearchParams } from "../search-params";
+import {
+  agreementVersionSearchParams,
+  serializeAgreementVersionSearchParams,
+} from "../search-params";
 
 export function AgreementVersionInfo({
   collection,
@@ -81,7 +86,10 @@ export function AgreementVersionInfo({
   showIdentifiers: boolean;
 }) {
   const router = useRouter();
-  const [, setSearchParams] = useQueryStates(agreementVersionSearchParams);
+  const pathname = usePathname();
+  const [searchParams, setSearchParams] = useQueryStates(
+    agreementVersionSearchParams,
+  );
   const [openTerminateDialog, setOpenTerminateDialog] = useState(false);
   const [openFetchStatesDialog, setOpenFetchStatesDialog] = useState(false);
 
@@ -263,6 +271,17 @@ export function AgreementVersionInfo({
                 Track period
               </Button>
             )}
+            <Button variant="outline" className="col-start-2" asChild>
+              <Link
+                href={serializeAgreementVersionSearchParams(
+                  `${pathname}/new-version`,
+                  searchParams,
+                )}
+              >
+                <Plus />
+                New version
+              </Link>
+            </Button>
             {allowedActions[CollectionPermission.TERMINATE_VERSION] &&
               isActive && (
                 <Button
