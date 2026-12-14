@@ -173,7 +173,7 @@ export function AgreementVersionInfo({
   return (
     <>
       <Card className="pt-0">
-        <CardHeader className="grid grid-cols-[auto_auto] items-center justify-between gap-2 border-b bg-muted/50 pt-4 pb-4! @3xl/main:flex">
+        <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/50 pt-4 pb-4!">
           <div className="flex items-center gap-2">
             <CardTitle className="hidden @5xl/main:inline">Viewing</CardTitle>
             <DropdownMenu>
@@ -220,7 +220,7 @@ export function AgreementVersionInfo({
               of {collection.agreementVersions.length}
             </CardTitle>
           </div>
-          <div className="contents @3xl/main:flex @3xl/main:items-center @3xl/main:gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {enabledToggle && (
               <div className="items-center gap-2 hidden @5xl/main:flex">
                 <span
@@ -241,48 +241,64 @@ export function AgreementVersionInfo({
                 </span>
               </div>
             )}
-            {grafanaUrl && (
-              <Button variant="outline" className="col-start-2" asChild>
-                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink />
-                  Open in Grafana
-                </a>
-              </Button>
-            )}
             {allowedActions[CollectionPermission.AUTO_TRACKING] &&
               enabledToggle &&
               calculationState === CalculationState.NO_TASKS && (
                 <Button
                   variant="outline"
-                  className="col-start-2"
+                  title="Start tracking"
+                  aria-label="Start tracking"
                   onClick={() => handleToggle(true)}
                 >
                   <CalendarSync />
-                  Start tracking
+                  <ResponsiveLabel label="Start tracking" shortLabel="Start" />
                 </Button>
               )}
             {allowedActions[CollectionPermission.AUTO_TRACKING] &&
               enableRunningOptions && (
                 <Button
                   variant="outline"
-                  className="col-start-2"
+                  title="Stop tracking"
+                  aria-label="Stop tracking"
                   onClick={() => handleToggle(false)}
                 >
                   <CalendarOff />
-                  Stop tracking
+                  <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
                 </Button>
               )}
             {allowedActions[CollectionPermission.TRACK_PERIOD] && (
               <Button
                 variant="outline"
-                className="col-start-2"
+                title="Track period"
+                aria-label="Track period"
                 onClick={() => setOpenFetchStatesDialog(true)}
               >
                 <PlayIcon />
-                Track period
+                <ResponsiveLabel label="Track period" shortLabel="Track" />
               </Button>
             )}
-            <Button variant="outline" className="col-start-2" asChild>
+            {grafanaUrl && (
+              <Button
+                variant="outline"
+                title="Open in Grafana"
+                aria-label="Open in Grafana"
+                asChild
+              >
+                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink />
+                  <ResponsiveLabel
+                    label="Open in Grafana"
+                    shortLabel="Grafana"
+                  />
+                </a>
+              </Button>
+            )}
+            <Button
+              variant="outline"
+              title="New version"
+              aria-label="New version"
+              asChild
+            >
               <Link
                 href={serializeAgreementVersionSearchParams(
                   `${pathname}/new-version`,
@@ -290,18 +306,22 @@ export function AgreementVersionInfo({
                 )}
               >
                 <Plus />
-                New version
+                <ResponsiveLabel label="New version" shortLabel="Version" />
               </Link>
             </Button>
             {allowedActions[CollectionPermission.TERMINATE_VERSION] &&
               isActive && (
                 <Button
                   variant="destructive"
-                  className="col-start-1 row-start-2"
+                  title="Terminate version"
+                  aria-label="Terminate version"
                   onClick={() => setOpenTerminateDialog(true)}
                 >
-                  <PowerOff className="size-4" />
-                  <span>Terminate version</span>
+                  <PowerOff />
+                  <ResponsiveLabel
+                    label="Terminate version"
+                    shortLabel="Terminate"
+                  />
                 </Button>
               )}
           </div>
@@ -359,6 +379,23 @@ export function AgreementVersionInfo({
         onOpenChange={setOpenFetchStatesDialog}
         onGenerate={generateStates}
       />
+    </>
+  );
+}
+
+function ResponsiveLabel({
+  label,
+  shortLabel,
+}: {
+  label: string;
+  shortLabel: string;
+}) {
+  return (
+    <>
+      <span className="hidden @7xl/main:inline">{label}</span>
+      <span className="hidden @4xl/main:inline @7xl/main:hidden">
+        {shortLabel}
+      </span>
     </>
   );
 }
