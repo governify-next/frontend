@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   Activity,
-  CalendarSync,
   ChevronDown,
   Eye,
+  History,
   Pencil,
-  PlayIcon,
+  Play,
   PowerOff,
   ShieldCheck,
   Trash2,
@@ -67,12 +67,12 @@ const permissionCatalog: Record<
     label: "Toggle tracking",
     description:
       "Start or stop the automatic tracking of an agreement version.",
-    icon: <CalendarSync />,
+    icon: <Play />,
   },
   [CollectionPermission.TRACK_PERIOD]: {
     label: "Track period",
     description: "Collect data from a past period.",
-    icon: <PlayIcon />,
+    icon: <History />,
   },
   [CollectionPermission.VIEW_EVOLUTIVE]: {
     label: "View evolutive points",

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { FileText, Pencil, Plus } from "lucide-react";
+import { FileText, Pencil, Play, Plus, Square } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -23,6 +23,7 @@ import {
 } from "@/types/agreement";
 import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
+import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { EditAgreementDialog } from "./_components/edit-form";
 import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
 
@@ -54,6 +55,7 @@ export function AgreementsList({
   const router = useRouter();
   const [collectionToEdit, setCollectionToEdit] =
     useState<IAgreementCollection | null>(null);
+  const { canToggleTracking, toggleTracking } = useTrackingToggle(orgName);
 
   const handleAgreementEdit = async (payload: IAgreementCollectionPayload) => {
     const result = await updateAgreementCollection(
@@ -87,6 +89,13 @@ export function AgreementsList({
         renderItem={(collection) => {
           const hasVersions = collection.agreementVersions.length > 0;
           const title = collection.displayName || collection.name;
+          const auditableVersion = collection.agreementVersions.find(
+            (version) =>
+              version.versionNumber === collection.auditableVersionNumber,
+          );
+          const showTrackingToggle =
+            auditableVersion !== undefined &&
+            canToggleTracking(collection, auditableVersion);
 
           return (
             <Item
@@ -149,6 +158,40 @@ export function AgreementsList({
                     <Pencil />
                   </Button>
                 )}
+                {showTrackingToggle &&
+                  (collection.autoTracking ? (
+                    <Button
+                      variant="destructive"
+                      size="icon-sm"
+                      title="Stop tracking"
+                      aria-label={`Stop tracking agreement ${title}`}
+                      onClick={() =>
+                        toggleTracking(
+                          collection,
+                          auditableVersion.versionNumber,
+                          false,
+                        )
+                      }
+                    >
+                      <Square />
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="success"
+                      size="icon-sm"
+                      title="Start tracking"
+                      aria-label={`Start tracking agreement ${title}`}
+                      onClick={() =>
+                        toggleTracking(
+                          collection,
+                          auditableVersion.versionNumber,
+                          true,
+                        )
+                      }
+                    >
+                      <Play />
+                    </Button>
+                  ))}
                 <Button
                   variant="primaryLight"
                   size="icon-sm"

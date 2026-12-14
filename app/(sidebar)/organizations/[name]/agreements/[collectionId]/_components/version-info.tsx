@@ -4,15 +4,15 @@ import { useQueryStates } from "nuqs";
 import {
   ArrowRight,
   Ban,
-  CalendarOff,
-  CalendarSync,
   Check,
   ChevronDown,
   ExternalLink,
   Globe,
+  History,
   Minus,
-  PlayIcon,
+  Play,
   PowerOff,
+  Square,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -42,8 +42,8 @@ import { getValidityEnd } from "@/lib/utils/validity";
 import {
   generateStatesForVersion,
   terminateAgreementVersion,
-  toggleAutomaticTrackingForVersion,
 } from "@/data/agreements/actions";
+import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
@@ -87,35 +87,15 @@ export function AgreementVersionInfo({
   const [, setSearchParams] = useQueryStates(agreementVersionSearchParams);
   const [openTerminateDialog, setOpenTerminateDialog] = useState(false);
   const [openFetchStatesDialog, setOpenFetchStatesDialog] = useState(false);
+  const { canToggleTracking, toggleTracking } = useTrackingToggle(orgName);
 
   const { allowedActions } = collection;
   const versions = collection.agreementVersions;
   const activeNumber = collection.auditableVersionNumber;
   const isActive = version.versionNumber === activeNumber;
 
-  // Check if version is terminated for showing the toggle buttons
   const end = getValidityEnd(version.contract.validity);
-
-  const enabledToggle = end > new Date();
-
-  const handleToggle = async (start: boolean) => {
-    const result = await toggleAutomaticTrackingForVersion(
-      start,
-      orgName,
-      collection.scopeId,
-      collection._id,
-      version.versionNumber,
-    );
-    if (!result.ok) {
-      toast.error(
-        `Failed to ${start ? "start" : "stop"} tracking. Please try again.`,
-      );
-      router.refresh();
-      return;
-    }
-    router.refresh();
-    toast.success(`Tracking ${start ? "started" : "stopped"} successfully.`);
-  };
+  const isOngoing = end > new Date();
 
   const handleTerminateVersion = async () => {
     const result = await terminateAgreementVersion(
@@ -156,11 +136,6 @@ export function AgreementVersionInfo({
     router.refresh();
     return true;
   };
-
-  const enableRunningOptions =
-    enabledToggle &&
-    (calculationState === CalculationState.ALL_TASKS_ENABLED ||
-      calculationState === CalculationState.SOME_TASKS_DISABLED);
 
   return (
     <>
@@ -213,7 +188,7 @@ export function AgreementVersionInfo({
             </CardTitle>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {enabledToggle && (
+            {isOngoing && (
               <div className="items-center gap-2 hidden @5xl/main:flex">
                 <span
                   className={cn(
@@ -233,31 +208,32 @@ export function AgreementVersionInfo({
                 </span>
               </div>
             )}
-            {allowedActions[CollectionPermission.AUTO_TRACKING] &&
-              enabledToggle &&
-              calculationState === CalculationState.NO_TASKS && (
+            {canToggleTracking(collection, version) &&
+              (calculationState === CalculationState.NO_TASKS ? (
                 <Button
                   variant="outline"
                   title="Start tracking"
                   aria-label="Start tracking"
-                  onClick={() => handleToggle(true)}
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, true)
+                  }
                 >
-                  <CalendarSync />
+                  <Play />
                   <ResponsiveLabel label="Start tracking" shortLabel="Start" />
                 </Button>
-              )}
-            {allowedActions[CollectionPermission.AUTO_TRACKING] &&
-              enableRunningOptions && (
+              ) : (
                 <Button
                   variant="outline"
                   title="Stop tracking"
                   aria-label="Stop tracking"
-                  onClick={() => handleToggle(false)}
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, false)
+                  }
                 >
-                  <CalendarOff />
+                  <Square />
                   <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
                 </Button>
-              )}
+              ))}
             {allowedActions[CollectionPermission.TRACK_PERIOD] && (
               <Button
                 variant="outline"
@@ -265,7 +241,7 @@ export function AgreementVersionInfo({
                 aria-label="Track period"
                 onClick={() => setOpenFetchStatesDialog(true)}
               >
-                <PlayIcon />
+                <History />
                 <ResponsiveLabel label="Track period" shortLabel="Track" />
               </Button>
             )}
