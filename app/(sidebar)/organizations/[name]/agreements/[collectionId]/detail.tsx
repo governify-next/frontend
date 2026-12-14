@@ -96,7 +96,6 @@ export function AgreementDetail({
           collection={collection}
           roles={roles}
           permissions={permissions}
-          grafanaUrl={grafanaUrl}
         />
 
         <AgreementVersionInfo
@@ -111,6 +110,7 @@ export function AgreementDetail({
           startTransition={startTransition}
           onZoom={onZoom}
           showIdentifiers={showIdentifiers}
+          grafanaUrl={grafanaUrl}
         />
       </div>
     </div>

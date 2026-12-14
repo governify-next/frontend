@@ -8,6 +8,7 @@ import {
   CalendarSync,
   Check,
   ChevronDown,
+  ExternalLink,
   Globe,
   Minus,
   PlayIcon,
@@ -72,6 +73,7 @@ export function AgreementVersionInfo({
   startTransition,
   onZoom,
   showIdentifiers,
+  grafanaUrl,
 }: {
   collection: IAgreementCollectionWithActions;
   version: IAgreementVersion;
@@ -84,6 +86,7 @@ export function AgreementVersionInfo({
   startTransition: TransitionStartFunction;
   onZoom: (range: { from: Date; to: Date }) => void;
   showIdentifiers: boolean;
+  grafanaUrl: string | null;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -237,6 +240,14 @@ export function AgreementVersionInfo({
                       : "Some tasks running"}
                 </span>
               </div>
+            )}
+            {grafanaUrl && (
+              <Button variant="outline" className="col-start-2" asChild>
+                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink />
+                  Open in Grafana
+                </a>
+              </Button>
             )}
             {allowedActions[CollectionPermission.AUTO_TRACKING] &&
               enabledToggle &&
