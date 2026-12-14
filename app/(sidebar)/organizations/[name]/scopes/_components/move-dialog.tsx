@@ -111,7 +111,7 @@ export function MoveScopeDialog({
                   }
                 }}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2 rounded-md p-2 outline-none transition-colors duration-100 hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  "flex items-center gap-2 rounded-md p-2 outline-none transition-colors duration-100 hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50",
                   selectedId === row._id && "bg-accent hover:bg-accent",
                 )}
               >

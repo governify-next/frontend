@@ -67,7 +67,7 @@ export function ScopeBreadcrumb({
         <BreadcrumbLink asChild>
           <button
             type="button"
-            className="max-w-40 cursor-pointer truncate"
+            className="max-w-40 truncate"
             title={node.name}
             onClick={() => onNavigate(node._id)}
           >
@@ -86,7 +86,7 @@ export function ScopeBreadcrumb({
             <BreadcrumbLink asChild>
               <button
                 type="button"
-                className="flex cursor-pointer items-center gap-1.5"
+                className="flex items-center gap-1.5"
                 onClick={() => onNavigate(null)}
               >
                 <Folders className="size-3.5" />
@@ -109,7 +109,7 @@ export function ScopeBreadcrumb({
             />
             <BreadcrumbItem className={cn(!collapsedOnDesktop && "lg:hidden")}>
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex cursor-pointer items-center rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50">
+                <DropdownMenuTrigger className="flex items-center rounded-sm outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50">
                   <BreadcrumbEllipsis />
                   <span className="sr-only">Show hidden folders</span>
                 </DropdownMenuTrigger>

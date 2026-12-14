@@ -57,6 +57,7 @@ export function MemberRolesPicker({
       <Button
         variant="warning"
         size="icon-sm"
+        title="Change roles"
         aria-label={`Change roles of ${member.userId.username}`}
         disabled={isPending}
       >

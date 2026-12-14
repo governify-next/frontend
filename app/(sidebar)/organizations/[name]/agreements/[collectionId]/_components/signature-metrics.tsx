@@ -59,7 +59,7 @@ export function SignatureMetrics({
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="group flex flex-1 cursor-pointer items-center gap-2 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="group flex flex-1 items-center gap-2 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <span className="text-xs font-medium uppercase text-muted-foreground">
               Metrics

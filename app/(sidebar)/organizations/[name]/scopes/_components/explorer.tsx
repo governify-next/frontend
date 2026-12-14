@@ -148,7 +148,7 @@ export function ScopesExplorer({
   const addFolderTile = (type: string) => (
     <button
       type="button"
-      className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed p-3 text-muted-foreground outline-none transition-colors duration-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 hover:border-sky-500/50 hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400"
+      className="flex flex-col items-center justify-center gap-1 rounded-md border border-dashed p-3 text-muted-foreground outline-none transition-colors duration-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 hover:border-sky-500/50 hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-400"
       onClick={() => openAdd(type)}
     >
       <Plus className="size-8" />
@@ -257,7 +257,7 @@ export function ScopesExplorer({
                         key={child._id}
                         type="button"
                         title={child.name}
-                        className="flex cursor-pointer flex-col items-center gap-1 rounded-md p-3 outline-none transition-colors duration-100 hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        className="flex flex-col items-center gap-1 rounded-md p-3 outline-none transition-colors duration-100 hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50"
                         onClick={() => setScope(child._id, { history: "push" })}
                       >
                         <FolderIcon className="w-16 drop-shadow-sm" />

@@ -107,6 +107,7 @@ export function RolesList({
                 <Button
                   variant="warning"
                   size="icon-sm"
+                  title="Edit role"
                   aria-label={`Edit role ${role.name}`}
                   disabled={isAdmin}
                   onClick={() => setRoleToEdit(role)}
@@ -116,6 +117,7 @@ export function RolesList({
                 <Button
                   variant="destructive"
                   size="icon-sm"
+                  title="Delete role"
                   aria-label={`Delete role ${role.name}`}
                   disabled={isAdmin}
                   onClick={() => setRoleToDelete(role.name)}

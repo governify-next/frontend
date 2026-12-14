@@ -185,6 +185,7 @@ export function MembersList({
                 <Button
                   variant="destructive"
                   size="icon-sm"
+                  title="Remove member"
                   aria-label={`Remove member ${username}`}
                   disabled={isCreator}
                   onClick={() => setMemberToRemove(username)}
