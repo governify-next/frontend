@@ -6,7 +6,13 @@ import { ChevronLeft, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 
-export function BackToAgreementButton({ href }: { href: string }) {
+export function BackToAgreementButton({
+  href,
+  label,
+}: {
+  href: string;
+  label: string;
+}) {
   const router = useRouter();
   const [openLeaveDialog, setOpenLeaveDialog] = useState(false);
 
@@ -14,7 +20,7 @@ export function BackToAgreementButton({ href }: { href: string }) {
     <>
       <Button variant="outline" onClick={() => setOpenLeaveDialog(true)}>
         <ChevronLeft />
-        Back to agreement
+        {label}
       </Button>
       <ConfirmDialog
         open={openLeaveDialog}

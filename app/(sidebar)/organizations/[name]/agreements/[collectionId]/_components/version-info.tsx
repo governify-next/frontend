@@ -8,10 +8,10 @@ import {
   CalendarSync,
   Check,
   ChevronDown,
+  ExternalLink,
   Globe,
   Minus,
   PlayIcon,
-  Plus,
   PowerOff,
 } from "lucide-react";
 
@@ -45,8 +45,7 @@ import {
   toggleAutomaticTrackingForVersion,
 } from "@/data/agreements/actions";
 import { toast } from "sonner";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { TransitionStartFunction, useState } from "react";
 import { cn } from "@/lib/utils/cn";
@@ -55,10 +54,7 @@ import { ManualStatesDialog } from "./manual-states-dialog";
 import { AgreementVersionSignatures } from "./signatures";
 import { Result } from "@/lib/utils/fetcher";
 import { IComplianceData, IComplianceState } from "@/types/compliance";
-import {
-  agreementVersionSearchParams,
-  serializeAgreementVersionSearchParams,
-} from "../search-params";
+import { agreementVersionSearchParams } from "../search-params";
 
 export function AgreementVersionInfo({
   collection,
@@ -71,6 +67,7 @@ export function AgreementVersionInfo({
   getState,
   startTransition,
   onZoom,
+  grafanaUrl,
   showIdentifiers,
 }: {
   collection: IAgreementCollectionWithActions;
@@ -83,13 +80,11 @@ export function AgreementVersionInfo({
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
   startTransition: TransitionStartFunction;
   onZoom: (range: { from: Date; to: Date }) => void;
+  grafanaUrl: string | null;
   showIdentifiers: boolean;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const [searchParams, setSearchParams] = useQueryStates(
-    agreementVersionSearchParams,
-  );
+  const [, setSearchParams] = useQueryStates(agreementVersionSearchParams);
   const [openTerminateDialog, setOpenTerminateDialog] = useState(false);
   const [openFetchStatesDialog, setOpenFetchStatesDialog] = useState(false);
 
@@ -274,22 +269,22 @@ export function AgreementVersionInfo({
                 <ResponsiveLabel label="Track period" shortLabel="Track" />
               </Button>
             )}
-            <Button
-              variant="outline"
-              title="New version"
-              aria-label="New version"
-              asChild
-            >
-              <Link
-                href={serializeAgreementVersionSearchParams(
-                  `${pathname}/new-version`,
-                  searchParams,
-                )}
+            {grafanaUrl && (
+              <Button
+                variant="outline"
+                title="Open in Grafana"
+                aria-label="Open in Grafana"
+                asChild
               >
-                <Plus />
-                <ResponsiveLabel label="New version" shortLabel="Version" />
-              </Link>
-            </Button>
+                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink />
+                  <ResponsiveLabel
+                    label="Open in Grafana"
+                    shortLabel="Grafana"
+                  />
+                </a>
+              </Button>
+            )}
             {allowedActions[CollectionPermission.TERMINATE_VERSION] &&
               isActive && (
                 <Button
@@ -374,7 +369,7 @@ function ResponsiveLabel({
   return (
     <>
       <span className="hidden @6xl/main:inline">{label}</span>
-      <span className="hidden @2xl/main:inline @6xl/main:hidden">
+      <span className="hidden @3xl/main:inline @6xl/main:hidden">
         {shortLabel}
       </span>
     </>

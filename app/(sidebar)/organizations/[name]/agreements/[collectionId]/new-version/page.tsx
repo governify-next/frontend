@@ -11,7 +11,8 @@ import {
   serializeAgreementVersionSearchParams,
 } from "../search-params";
 import { NewVersionForm } from "./_components/new-version-form";
-import { BackToAgreementButton } from "./_components/back-to-agreement-button";
+import { BackToAgreementButton } from "./_components/back-button";
+import { loadNewVersionSearchParams } from "./search-params";
 
 export default async function NewAgreementVersionPage({
   params,
@@ -27,6 +28,7 @@ export default async function NewAgreementVersionPage({
     searchParams,
     `${agreementPath}/new-version`,
   );
+  const { origin } = loadNewVersionSearchParams(await searchParams);
 
   const [collectionResult, templatesResult, organizationResult] =
     await Promise.all([
@@ -67,7 +69,14 @@ export default async function NewAgreementVersionPage({
       title="Create a new version"
       description="Follow the steps below to set up a new version of this agreement."
       className="flex-1"
-      actions={<BackToAgreementButton href={backHref} />}
+      actions={
+        <BackToAgreementButton
+          href={
+            origin === "list" ? `/organizations/${name}/agreements` : backHref
+          }
+          label={origin === "list" ? "Back to agreements" : "Back to agreement"}
+        />
+      }
     >
       <NewVersionForm
         orgName={orgName}

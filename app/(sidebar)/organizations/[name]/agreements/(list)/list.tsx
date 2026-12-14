@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { FileText, Pencil } from "lucide-react";
+import { FileText, Pencil, Plus } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -24,6 +24,7 @@ import {
 import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
 import { EditAgreementDialog } from "./_components/edit-form";
+import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
 
 const trackingColor = (active: boolean) =>
   active ? "bg-success" : "bg-muted-foreground/30";
@@ -86,19 +87,6 @@ export function AgreementsList({
         renderItem={(collection) => {
           const hasVersions = collection.agreementVersions.length > 0;
           const title = collection.displayName || collection.name;
-          const actions = [
-            collection.allowedActions[CollectionPermission.EDIT] && (
-              <Button
-                key="edit"
-                variant="warning"
-                size="icon-sm"
-                aria-label={`Edit agreement ${title}`}
-                onClick={() => setCollectionToEdit(collection)}
-              >
-                <Pencil />
-              </Button>
-            ),
-          ].filter(Boolean);
 
           return (
             <Item
@@ -146,15 +134,37 @@ export function AgreementsList({
                   {collection.auditableVersionNumber === null &&
                     (hasVersions ? "No active version" : "No versions yet")}
                 </div>
-                {actions.length > 0 && (
-                  <>
-                    <Separator
-                      orientation="vertical"
-                      className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:block"
-                    />
-                    {actions}
-                  </>
+                <Separator
+                  orientation="vertical"
+                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:block"
+                />
+                {collection.allowedActions[CollectionPermission.EDIT] && (
+                  <Button
+                    variant="warning"
+                    size="icon-sm"
+                    title="Edit agreement"
+                    aria-label={`Edit agreement ${title}`}
+                    onClick={() => setCollectionToEdit(collection)}
+                  >
+                    <Pencil />
+                  </Button>
                 )}
+                <Button
+                  variant="primaryLight"
+                  size="icon-sm"
+                  title="New version"
+                  aria-label={`New version of agreement ${title}`}
+                  asChild
+                >
+                  <Link
+                    href={serializeNewVersionSearchParams(
+                      `/organizations/${orgName}/agreements/${collection._id}/new-version`,
+                      { origin: "list" },
+                    )}
+                  >
+                    <Plus />
+                  </Link>
+                </Button>
               </ItemActions>
             </Item>
           );

@@ -170,7 +170,7 @@ export function CollectionPermissionsDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="outline">
+        <Button>
           <ShieldCheck />
           Manage permissions
         </Button>
