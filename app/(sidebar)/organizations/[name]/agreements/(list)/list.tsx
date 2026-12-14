@@ -1,16 +1,29 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { FileText, Pencil } from "lucide-react";
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemTitle,
 } from "@/components/ui/item";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { ItemList } from "@/components/item/item-list";
-import { IAgreementCollection } from "@/types/agreement";
+import {
+  CollectionPermission,
+  IAgreementCollection,
+  IAgreementCollectionPayload,
+  IAgreementCollectionWithActions,
+} from "@/types/agreement";
+import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
+import { EditAgreementDialog } from "./_components/edit-form";
 
 const trackingColor = (active: boolean) =>
   active ? "bg-success" : "bg-muted-foreground/30";
@@ -35,8 +48,30 @@ export function AgreementsList({
   collections,
 }: {
   orgName: string;
-  collections: (IAgreementCollection & { autoTracking: boolean })[];
+  collections: (IAgreementCollectionWithActions & { autoTracking: boolean })[];
 }) {
+  const router = useRouter();
+  const [collectionToEdit, setCollectionToEdit] =
+    useState<IAgreementCollection | null>(null);
+
+  const handleAgreementEdit = async (payload: IAgreementCollectionPayload) => {
+    const result = await updateAgreementCollection(
+      orgName,
+      collectionToEdit!._id,
+      collectionToEdit!.auditableVersionNumber,
+      payload,
+    );
+
+    if (!result.ok) {
+      toast.error(result.error);
+      return false;
+    }
+
+    router.refresh();
+    toast.success("Agreement updated.");
+    return true;
+  };
+
   return (
     <div className="flex w-full flex-col gap-2">
       {collections.length > 0 && <TrackingLegend />}
@@ -50,8 +85,26 @@ export function AgreementsList({
         }}
         renderItem={(collection) => {
           const hasVersions = collection.agreementVersions.length > 0;
-          const content = (
-            <>
+          const title = collection.displayName || collection.name;
+          const actions = [
+            collection.allowedActions[CollectionPermission.EDIT] && (
+              <Button
+                key="edit"
+                variant="warning"
+                size="icon-sm"
+                aria-label={`Edit agreement ${title}`}
+                onClick={() => setCollectionToEdit(collection)}
+              >
+                <Pencil />
+              </Button>
+            ),
+          ].filter(Boolean);
+
+          return (
+            <Item
+              variant="outline"
+              className="relative overflow-hidden pl-5 has-[a:focus-visible]:border-ring has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50"
+            >
               <span
                 aria-hidden
                 className={cn(
@@ -61,7 +114,16 @@ export function AgreementsList({
               />
               <ItemContent className="min-w-0">
                 <ItemTitle>
-                  {collection.displayName || collection.name}
+                  {hasVersions ? (
+                    <Link
+                      href={`/organizations/${orgName}/agreements/${collection._id}`}
+                      className="outline-none after:absolute after:inset-0"
+                    >
+                      {title}
+                    </Link>
+                  ) : (
+                    title
+                  )}
                 </ItemTitle>
                 {collection.description && (
                   <ItemDescription className="break-words">
@@ -74,37 +136,38 @@ export function AgreementsList({
                     : "Automatic monitoring inactive"}
                 </span>
               </ItemContent>
-              <div className="hidden text-xs text-muted-foreground @sm/main:block">
-                {collection.auditableVersionNumber !== null && (
-                  <Badge variant="muted">
-                    v{collection.auditableVersionNumber}
-                  </Badge>
+              <ItemActions className="relative gap-1">
+                <div className="hidden text-xs text-muted-foreground @sm/main:block">
+                  {collection.auditableVersionNumber !== null && (
+                    <Badge variant="muted">
+                      v{collection.auditableVersionNumber}
+                    </Badge>
+                  )}
+                  {collection.auditableVersionNumber === null &&
+                    (hasVersions ? "No active version" : "No versions yet")}
+                </div>
+                {actions.length > 0 && (
+                  <>
+                    <Separator
+                      orientation="vertical"
+                      className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:block"
+                    />
+                    {actions}
+                  </>
                 )}
-                {collection.auditableVersionNumber === null &&
-                  (hasVersions ? "No active version" : "No versions yet")}
-              </div>
-            </>
-          );
-
-          return (
-            <Item
-              variant="outline"
-              className="relative overflow-hidden pl-5"
-              asChild={hasVersions}
-            >
-              {hasVersions ? (
-                <Link
-                  href={`/organizations/${orgName}/agreements/${collection._id}`}
-                >
-                  {content}
-                </Link>
-              ) : (
-                content
-              )}
+              </ItemActions>
             </Item>
           );
         }}
       />
+      {collectionToEdit && (
+        <EditAgreementDialog
+          agreement={collectionToEdit}
+          open={true}
+          onOpenChange={() => setCollectionToEdit(null)}
+          onAgreementChange={handleAgreementEdit}
+        />
+      )}
     </div>
   );
 }

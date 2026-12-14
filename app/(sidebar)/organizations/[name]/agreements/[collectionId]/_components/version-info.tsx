@@ -8,7 +8,6 @@ import {
   CalendarSync,
   Check,
   ChevronDown,
-  ExternalLink,
   Globe,
   Minus,
   PlayIcon,
@@ -73,7 +72,6 @@ export function AgreementVersionInfo({
   startTransition,
   onZoom,
   showIdentifiers,
-  grafanaUrl,
 }: {
   collection: IAgreementCollectionWithActions;
   version: IAgreementVersion;
@@ -86,7 +84,6 @@ export function AgreementVersionInfo({
   startTransition: TransitionStartFunction;
   onZoom: (range: { from: Date; to: Date }) => void;
   showIdentifiers: boolean;
-  grafanaUrl: string | null;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -277,22 +274,6 @@ export function AgreementVersionInfo({
                 <ResponsiveLabel label="Track period" shortLabel="Track" />
               </Button>
             )}
-            {grafanaUrl && (
-              <Button
-                variant="outline"
-                title="Open in Grafana"
-                aria-label="Open in Grafana"
-                asChild
-              >
-                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink />
-                  <ResponsiveLabel
-                    label="Open in Grafana"
-                    shortLabel="Grafana"
-                  />
-                </a>
-              </Button>
-            )}
             <Button
               variant="outline"
               title="New version"
@@ -392,8 +373,8 @@ function ResponsiveLabel({
 }) {
   return (
     <>
-      <span className="hidden @7xl/main:inline">{label}</span>
-      <span className="hidden @4xl/main:inline @7xl/main:hidden">
+      <span className="hidden @6xl/main:inline">{label}</span>
+      <span className="hidden @2xl/main:inline @6xl/main:hidden">
         {shortLabel}
       </span>
     </>

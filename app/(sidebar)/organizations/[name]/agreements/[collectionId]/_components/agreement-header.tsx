@@ -9,6 +9,7 @@ import {
   Check,
   ChevronDown,
   ChevronLeft,
+  ExternalLink,
   RefreshCw,
   ZoomOut,
 } from "lucide-react";
@@ -35,6 +36,7 @@ export function AgreementHeader({
   range,
   validity,
   canViewEvolutive,
+  grafanaUrl,
   isNavigating,
   startTransition,
   onZoomOut,
@@ -43,6 +45,7 @@ export function AgreementHeader({
   range: { from: Date; to: Date };
   validity: { initial: Date; end: Date };
   canViewEvolutive: boolean;
+  grafanaUrl: string | null;
   isNavigating: boolean;
   startTransition: TransitionStartFunction;
   onZoomOut?: () => void;
@@ -148,6 +151,16 @@ export function AgreementHeader({
             </DropdownMenuContent>
           </DropdownMenu>
         </ButtonGroup>
+        {grafanaUrl && (
+          <Button variant="outline" asChild>
+            <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
+              <ExternalLink />
+              <span className="@3xl/main:sr-only @5xl/main:not-sr-only">
+                Open in Grafana
+              </span>
+            </a>
+          </Button>
+        )}
       </div>
     </div>
   );

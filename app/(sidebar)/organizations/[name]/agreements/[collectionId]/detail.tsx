@@ -85,6 +85,7 @@ export function AgreementDetail({
         canViewEvolutive={
           collection.allowedActions[CollectionPermission.VIEW_EVOLUTIVE]
         }
+        grafanaUrl={grafanaUrl}
         isNavigating={isNavigating}
         startTransition={startTransition}
         onZoomOut={onZoomOut}
@@ -110,7 +111,6 @@ export function AgreementDetail({
           startTransition={startTransition}
           onZoom={onZoom}
           showIdentifiers={showIdentifiers}
-          grafanaUrl={grafanaUrl}
         />
       </div>
     </div>
