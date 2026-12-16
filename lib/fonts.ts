@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 
-export const geistSans = Geist({
+export const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
 });

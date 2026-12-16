@@ -3,7 +3,7 @@
 import ReactECharts from "echarts-for-react";
 
 import { gaugeBase, gaugeGradient, PALETTE } from "@/lib/echarts";
-import { geistSans } from "@/lib/fonts";
+import { geist } from "@/lib/fonts";
 
 export function ComplianceGauge({
   value,
@@ -31,14 +31,14 @@ export function ComplianceGauge({
             detail: {
               offsetCenter: [0, 0],
               fontSize: 22,
-              fontFamily: geistSans.style.fontFamily,
+              fontFamily: geist.style.fontFamily,
               formatter: () =>
                 value === null ? "N/A" : `${value.toFixed(1)}%`,
             },
             title: {
               offsetCenter: [0, "40%"],
               fontSize: 12,
-              fontFamily: geistSans.style.fontFamily,
+              fontFamily: geist.style.fontFamily,
             },
             data: [{ value: value ?? 0, name: label }],
           },

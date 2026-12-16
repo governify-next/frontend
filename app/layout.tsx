@@ -3,12 +3,8 @@ import { bootEnv } from "@/lib/bootConfig";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
-import { cn } from "@/lib/utils/cn";
-import { geistMono, geistSans } from "@/lib/fonts";
+import { geist, geistMono } from "@/lib/fonts";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { Inter } from "next/font/google";
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: bootEnv.FRONTEND_APP_NAME,
@@ -21,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn( geistSans.variable, "font-sans", inter.variable)}>
+    <html lang="en" className={geist.variable}>
       <body className={`${geistMono.variable} antialiased`}>
         <TooltipProvider>
           <NuqsAdapter>{children}</NuqsAdapter>
