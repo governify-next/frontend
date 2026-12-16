@@ -61,7 +61,7 @@ export function SignatureMetrics({
             type="button"
             className="group flex flex-1 items-center gap-2 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span className="text-xs font-medium uppercase text-muted-foreground">
+            <span className="text-eyebrow uppercase text-muted-foreground">
               Metrics
             </span>
             <Badge variant="muted">{metrics.length}</Badge>

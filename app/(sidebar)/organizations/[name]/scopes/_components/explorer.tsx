@@ -248,7 +248,7 @@ export function ScopesExplorer({
               )
             : groupByType(children).map(([type, nodes]) => (
                 <div key={type} className="flex flex-col gap-2">
-                  <p className="text-xs font-medium uppercase text-muted-foreground">
+                  <p className="text-eyebrow uppercase text-muted-foreground">
                     {type}
                   </p>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-1">

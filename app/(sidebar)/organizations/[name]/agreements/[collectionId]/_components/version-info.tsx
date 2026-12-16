@@ -358,7 +358,7 @@ function AgreementVersionDetails({ version }: { version: IAgreementVersion }) {
     <div className="grid grid-cols-1 gap-8 @4xl/main:grid-cols-[1fr_2fr_1fr]">
       <div className="flex justify-between">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-medium uppercase text-muted-foreground">
+          <span className="text-eyebrow uppercase text-muted-foreground">
             Template
           </span>
           <span>{version.contract.agreementTemplateName}</span>
@@ -367,7 +367,7 @@ function AgreementVersionDetails({ version }: { version: IAgreementVersion }) {
       </div>
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-medium uppercase text-muted-foreground">
+          <span className="text-eyebrow uppercase text-muted-foreground">
             Validity
           </span>
           <div className="flex flex-col items-start gap-1 @md/main:flex-row @md/main:items-center @md/main:gap-2">
@@ -387,7 +387,7 @@ function AgreementVersionDetails({ version }: { version: IAgreementVersion }) {
         <Separator orientation="vertical" className="hidden @4xl/main:block" />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-xs font-medium uppercase text-muted-foreground">
+        <span className="text-eyebrow uppercase text-muted-foreground">
           Early Termination
         </span>
         <span>

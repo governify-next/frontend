@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withCn } from "cn/next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -17,4 +18,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withCn(nextConfig, {
+  content: ["{app,components,hooks,lib}/**/*.{ts,tsx}"],
+  out: "lib/utils/cn-tables.ts",
+});

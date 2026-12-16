@@ -224,7 +224,7 @@ function SignatureObjective({
   return (
     <div>
       <div className="flex items-center gap-2 pb-2">
-        <span className="text-xs font-medium uppercase text-muted-foreground">
+        <span className="text-eyebrow uppercase text-muted-foreground">
           Objective
         </span>
         <Separator className="shrink" />

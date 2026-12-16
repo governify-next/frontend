@@ -2,7 +2,7 @@
 
 import { Search } from "lucide-react";
 import { debounce, parseAsString, useQueryStates } from "nuqs";
-import { cn } from "cn";
+import { cn } from "@/lib/utils/cn";
 import { paginationSearchParams } from "@/lib/search/pagination";
 import {
   InputGroup,

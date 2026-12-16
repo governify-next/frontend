@@ -1,14 +1,5 @@
-import { clsx, type ClassValue } from "clsx"
-import { extendTailwindMerge } from "tailwind-merge"
+import { createCn } from "cn/engine"
 
-const twMerge = extendTailwindMerge({
-  extend: {
-    theme: {
-      text: ["page-title", "section-title"],
-    },
-  },
-})
+import tables from "./cn-tables"
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+export const cn = createCn(tables)

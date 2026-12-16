@@ -120,7 +120,7 @@ export const GuaranteeSection = withForm({
                     {guarantee.metrics.map(({ metricName, info, event }) => (
                       <div key={metricName} className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1">
-                          <span className="text-xs font-medium text-muted-foreground uppercase">
+                          <span className="text-eyebrow text-muted-foreground uppercase">
                             {info.title}
                           </span>
                           {info.description && (

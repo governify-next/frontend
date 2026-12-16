@@ -44,7 +44,7 @@ export function ScopeConfigCard({
   return (
     <Card size="sm">
       <CardHeader>
-        <CardTitle className="text-xs font-medium uppercase text-muted-foreground">
+        <CardTitle className="text-eyebrow uppercase text-muted-foreground group-data-[size=sm]/card:text-eyebrow">
           Configuration
         </CardTitle>
       </CardHeader>

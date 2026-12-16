@@ -88,7 +88,7 @@ export function NewVersionSectionNav({
               type="button"
               className="group sticky top-0 z-10 flex w-full items-center gap-2 rounded-md bg-[color-mix(in_srgb,var(--color-muted)_40%,var(--color-background))] px-2 py-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <span className="shrink-0 text-xs font-medium whitespace-nowrap text-muted-foreground uppercase">
+              <span className="shrink-0 text-eyebrow whitespace-nowrap text-muted-foreground uppercase">
                 Guarantees
               </span>
               <Badge variant="muted">{guarantees.length}</Badge>

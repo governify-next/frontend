@@ -7,4 +7,8 @@
   --text-section-title: var(--text-base);
   --text-section-title--line-height: var(--text-base--line-height);
   --text-section-title--font-weight: var(--font-weight-medium);
+
+  --text-eyebrow: var(--text-xs);
+  --text-eyebrow--line-height: var(--text-xs--line-height);
+  --text-eyebrow--font-weight: var(--font-weight-medium);
 }
