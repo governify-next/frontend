@@ -19,7 +19,7 @@ export function PageContent({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
-          <h1 className="truncate text-xl font-semibold tracking-tight">
+          <h1 className="truncate text-page-title">
             {title}
           </h1>
           {description && (

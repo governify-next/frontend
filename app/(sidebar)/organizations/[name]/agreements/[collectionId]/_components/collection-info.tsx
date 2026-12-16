@@ -33,9 +33,9 @@ export function AgreementCollectionDetails({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-col gap-2">
-        <span className="font-semibold text-2xl">
-          {(collection.displayName || collection.name).toUpperCase()}
-        </span>
+        <h1 className="text-page-title">
+          {collection.displayName || collection.name}
+        </h1>
         <span className="text-sm text-muted-foreground">
           {collection.description}
         </span>

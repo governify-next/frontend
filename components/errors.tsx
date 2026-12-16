@@ -19,7 +19,7 @@ export function ErrorPage<T>({
       <Frown className="size-15 text-primary" strokeWidth={1.5} />
 
       <div className="flex flex-col gap-2 items-center">
-        <h2 className="text-xl font-semibold max-w-lg text-center">
+        <h2 className="max-w-lg text-center text-page-title">
           {message}
         </h2>
         <div className="flex items-center gap-2 max-w-sm">

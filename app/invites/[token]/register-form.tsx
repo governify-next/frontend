@@ -59,7 +59,7 @@ export function RegisterUserForm({
     >
       <FieldGroup className="!gap-6">
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Welcome to {appName}</h1>
+          <h1 className="text-page-title">Welcome to {appName}</h1>
           <p className="text-sm text-balance text-muted-foreground">
             Fill in the form below to create your account
           </p>

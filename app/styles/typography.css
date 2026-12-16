@@ -1,0 +1,6 @@
+@theme inline {
+  --text-page-title: var(--text-xl);
+  --text-page-title--line-height: var(--text-xl--line-height);
+  --text-page-title--font-weight: var(--font-weight-semibold);
+  --text-page-title--letter-spacing: var(--tracking-tight);
+}
