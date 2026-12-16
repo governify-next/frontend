@@ -117,7 +117,7 @@ export function DataTable<TData, TValue>({
           </Table>
         </div>
       ) : (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             {empty.icon && <EmptyMedia variant="icon">{empty.icon}</EmptyMedia>}
             <EmptyTitle>{empty.title}</EmptyTitle>

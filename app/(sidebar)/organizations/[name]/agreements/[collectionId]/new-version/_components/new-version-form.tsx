@@ -287,7 +287,7 @@ export function NewVersionForm({
                 </div>
               </div>
             ) : (
-              <Empty className="border">
+              <Empty>
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
                     <FileText />

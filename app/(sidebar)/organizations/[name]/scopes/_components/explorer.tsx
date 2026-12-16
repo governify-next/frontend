@@ -255,7 +255,7 @@ export function ScopesExplorer({
 
           {children.length === 0
             ? !current && (
-                <Empty className="border">
+                <Empty>
                   <EmptyHeader>
                     <EmptyMedia variant="icon">
                       <Folder />

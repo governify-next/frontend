@@ -75,7 +75,7 @@ export function ItemList<T>({
             <Fragment key={row.id}>{renderItem(row.original as T)}</Fragment>
           ))
         ) : (
-          <Empty className="border">
+          <Empty>
             <EmptyHeader>
               {empty.icon && (
                 <EmptyMedia variant="icon">{empty.icon}</EmptyMedia>
