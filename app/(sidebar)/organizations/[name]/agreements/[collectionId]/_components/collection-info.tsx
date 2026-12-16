@@ -36,7 +36,7 @@ export function AgreementCollectionDetails({
         <h1 className="text-page-title">
           {collection.displayName || collection.name}
         </h1>
-        <span className="text-sm text-muted-foreground">
+        <span className="text-description text-muted-foreground">
           {collection.description}
         </span>
       </div>

@@ -4,7 +4,14 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryState, parseAsString } from "nuqs";
 import { toast } from "sonner";
-import { Ellipsis, FolderInput, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  Ellipsis,
+  Folder,
+  FolderInput,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 
 import { IScopeNode, IScopePayload } from "@/types/scope";
 import { createScope, deleteScope, updateScope } from "@/data/scopes/actions";
@@ -25,6 +32,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { cn } from "@/lib/utils/cn";
 import { FolderIcon } from "./folder-icon";
@@ -241,10 +255,18 @@ export function ScopesExplorer({
 
           {children.length === 0
             ? !current && (
-                <p className="text-sm text-muted-foreground">
-                  No folders yet. Create your first folder using the button
-                  &quot;New folder&quot; to start managing your organization.
-                </p>
+                <Empty className="border">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <Folder />
+                    </EmptyMedia>
+                    <EmptyTitle>No folders yet</EmptyTitle>
+                    <EmptyDescription>
+                      Create your first folder to start managing your
+                      organization.
+                    </EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
               )
             : groupByType(children).map(([type, nodes]) => (
                 <div key={type} className="flex flex-col gap-2">

@@ -50,7 +50,7 @@ export function DataTablePagination<TData>({
 
   return (
     <div className="flex flex-col gap-4 px-2 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-description text-muted-foreground">
         {rowCount
           ? `Showing ${from} to ${to} of ${rowCount} ${itemLabel}`
           : `0 ${itemLabel}`}

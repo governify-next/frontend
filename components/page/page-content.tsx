@@ -23,7 +23,7 @@ export function PageContent({
             {title}
           </h1>
           {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
+            <p className="text-description text-muted-foreground">{description}</p>
           )}
         </div>
         {actions && (

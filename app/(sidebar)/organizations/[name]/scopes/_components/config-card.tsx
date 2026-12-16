@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { FileText, Pencil, Plus, X } from "lucide-react";
 
 import { useAppForm } from "@/components/form";
@@ -17,6 +17,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 
 // Record -> rows for the form defaultValues.
 const configToRows = (config: Record<string, unknown>): ConfigRow[] =>
@@ -53,10 +60,18 @@ export function ScopeConfigCard({
         <>
           <CardContent className="max-h-64 divide-y overflow-y-auto">
             {rows.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Start adding configurations to this folder using the button “Add
-                configuration” below.
-              </p>
+              <Empty className="p-6">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <FileText />
+                  </EmptyMedia>
+                  <EmptyTitle>No configuration yet</EmptyTitle>
+                  <EmptyDescription>
+                    Start adding configurations to this folder using the button
+                    below.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : (
               rows.map(({ key, value }) => (
                 <div
@@ -112,6 +127,7 @@ function ConfigEditForm({
   onSave: (config: Record<string, unknown>) => Promise<boolean>;
   onDone: () => void;
 }) {
+  const [isSaving, startSaving] = useTransition();
   const form = useAppForm({
     defaultValues: {
       config: [
@@ -122,13 +138,14 @@ function ConfigEditForm({
     validators: {
       onSubmit: scopeConfigSchema,
     },
-    onSubmit: async ({ value }) => {
-      const ok = await onSave(rowsToConfig(value.config));
+    onSubmit: ({ value }) =>
+      startSaving(async () => {
+        const ok = await onSave(rowsToConfig(value.config));
 
-      if (ok) {
-        onDone();
-      }
-    },
+        if (ok) {
+          startSaving(onDone);
+        }
+      }),
   });
 
   // Start scrolled to the bottom so "Add property" is visible and the list doesn't look capped.
@@ -155,13 +172,14 @@ function ConfigEditForm({
         </form>
       </CardContent>
       <CardFooter className="justify-end gap-2">
-        <Button variant="outline" onClick={onDone}>
+        <Button variant="outline" onClick={onDone} disabled={isSaving}>
           Cancel
         </Button>
         <form.AppForm>
           <form.SubmitButton
             label="Save configuration"
             formId="scope-config-form"
+            pending={isSaving}
           />
         </form.AppForm>
       </CardFooter>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, FolderOpen } from "lucide-react";
 
 import { IScopeNode } from "@/types/scope";
 import { cn } from "@/lib/utils/cn";
@@ -14,6 +14,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { indexScopeTree, ScopeBreadcrumb } from "./breadcrumb";
 import { FolderIcon } from "./folder-icon";
 
@@ -93,9 +100,17 @@ export function MoveScopeDialog({
 
         <div className="flex h-72 flex-col gap-1 overflow-y-auto">
           {rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              This folder has no subfolders.
-            </p>
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <FolderOpen />
+                </EmptyMedia>
+                <EmptyTitle>No subfolders</EmptyTitle>
+                <EmptyDescription>
+                  You can move the folder here or browse to another one.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           ) : (
             rows.map((row) => (
               <div
