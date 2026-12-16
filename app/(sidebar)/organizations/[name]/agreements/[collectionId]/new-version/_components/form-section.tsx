@@ -30,7 +30,7 @@ export function FormSection({
         <div className="flex min-w-0 flex-col gap-0.5 leading-6 @2xl/main:flex-row @2xl/main:items-center @2xl/main:gap-1">
           <h2
             className={cn(
-              "shrink-0 font-medium",
+              "shrink-0 text-section-title",
               disabled && "text-muted-foreground",
             )}
           >

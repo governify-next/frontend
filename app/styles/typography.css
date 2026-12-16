@@ -3,4 +3,8 @@
   --text-page-title--line-height: var(--text-xl--line-height);
   --text-page-title--font-weight: var(--font-weight-semibold);
   --text-page-title--letter-spacing: var(--tracking-tight);
+
+  --text-section-title: var(--text-base);
+  --text-section-title--line-height: var(--text-base--line-height);
+  --text-section-title--font-weight: var(--font-weight-medium);
 }

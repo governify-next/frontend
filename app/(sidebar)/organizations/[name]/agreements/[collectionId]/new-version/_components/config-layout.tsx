@@ -17,7 +17,7 @@ export function ConfigSection({
     <section hidden={hidden} className="flex flex-col">
       <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-4 bg-background px-4 pt-4 pb-3">
         <div className="flex min-w-0 flex-col gap-1">
-          <h3 className="text-base font-semibold">{title}</h3>
+          <h3 className="text-section-title">{title}</h3>
           {description && (
             <p className="text-sm text-muted-foreground">{description}</p>
           )}

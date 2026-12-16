@@ -151,7 +151,7 @@ function MetricCard({
       )}
     >
       <CardHeader className="flex items-center justify-between">
-        <span className="font-medium">{metric.info.title}</span>
+        <span className="text-section-title">{metric.info.title}</span>
         <div className="flex items-center gap-1">
           <Badge variant="secondary" className="@2xl/main:hidden">
             M{index}

@@ -89,7 +89,7 @@ export const GuaranteeSection = withForm({
                                 aria-required
                                 autoComplete="off"
                                 placeholder="Team or member name"
-                                className="h-8 w-auto max-w-full field-sizing-content border-transparent bg-transparent px-2 font-semibold shadow-none hover:border-input dark:bg-transparent"
+                                className="h-8 w-auto max-w-full field-sizing-content border-transparent bg-transparent px-2 text-section-title shadow-none hover:border-input md:text-section-title dark:bg-transparent"
                               />
                               <Pencil className="size-3.5 shrink-0 text-muted-foreground group-focus-within/name:hidden" />
                             </label>

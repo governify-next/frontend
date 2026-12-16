@@ -39,7 +39,7 @@ export const DataSourcesSection = withForm({
                   key={fetcherId}
                   header={
                     <div className="flex flex-col gap-0.5 py-1.5">
-                      <span className="font-semibold">{info.title}</span>
+                      <span className="text-section-title">{info.title}</span>
                       {info.description && (
                         <span className="text-xs text-muted-foreground">
                           {info.description}

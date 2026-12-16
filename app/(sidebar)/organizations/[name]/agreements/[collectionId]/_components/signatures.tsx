@@ -72,7 +72,7 @@ export function AgreementVersionSignatures({
         );
         return (
           <AccordionItem key={guaranteeName} value={guaranteeName}>
-            <AccordionTrigger className="flex items-center py-4 text-base">
+            <AccordionTrigger className="flex items-center py-4 text-section-title">
               <span className="flex-1">
                 {firstSignature.guarantee.info.title}
               </span>
