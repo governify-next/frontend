@@ -25,7 +25,7 @@ import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
 import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { EditAgreementDialog } from "./_components/edit-form";
-import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
+import { serializeNewVersionSearchParams } from "../[collectionId]/new-configuration/search-params";
 
 const trackingColor = (active: boolean) =>
   active ? "bg-success" : "bg-muted-foreground/30";
@@ -141,7 +141,9 @@ export function AgreementsList({
                     </Badge>
                   )}
                   {collection.auditableVersionNumber === null &&
-                    (hasVersions ? "No active version" : "No versions yet")}
+                    (hasVersions
+                      ? "No active configuration"
+                      : "No configurations yet")}
                 </div>
                 <Separator
                   orientation="vertical"
@@ -195,13 +197,13 @@ export function AgreementsList({
                 <Button
                   variant="primaryLight"
                   size="icon-sm"
-                  title="New version"
-                  aria-label={`New version of agreement ${title}`}
+                  title="New configuration"
+                  aria-label={`New configuration of agreement ${title}`}
                   asChild
                 >
                   <Link
                     href={serializeNewVersionSearchParams(
-                      `/organizations/${orgName}/agreements/${collection._id}/new-version`,
+                      `/organizations/${orgName}/agreements/${collection._id}/new-configuration`,
                       { origin: "list" },
                     )}
                   >

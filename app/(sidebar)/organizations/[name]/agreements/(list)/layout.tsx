@@ -13,7 +13,7 @@ export default async function OrganizationAgreementsLayout({
   return (
     <PageContent
       title="Agreements"
-      description="Browse organization agreements and dive into its versions."
+      description="Browse organization agreements and dive into its configurations."
       actions={<AgreementsAdminActions orgName={decodeURIComponent(name)} />}
     >
       {children}

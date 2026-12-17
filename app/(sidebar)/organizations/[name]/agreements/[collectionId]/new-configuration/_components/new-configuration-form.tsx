@@ -44,7 +44,7 @@ import {
 import { FormSection } from "./form-section";
 import { TemplateCombobox } from "./template-combobox";
 import { TimezoneCombobox } from "./timezone-combobox";
-import { NewVersionSectionNav } from "./new-version-section-nav";
+import { NewVersionSectionNav } from "./new-configuration-section-nav";
 import { DataSourcesSection } from "./data-sources-section";
 import { GuaranteeSection } from "./guarantee-section";
 
@@ -135,10 +135,12 @@ export function NewVersionForm({
         versionNumber,
       );
       if (trackingResult.ok) {
-        toast.success(`Version ${versionNumber} created and tracking started.`);
+        toast.success(
+          `Configuration ${versionNumber} created and tracking started.`,
+        );
       } else {
         toast.error(
-          `Version ${versionNumber} created, but tracking couldn't be started.`,
+          `Configuration ${versionNumber} created, but tracking couldn't be started.`,
         );
       }
       startCreating(() =>
@@ -177,7 +179,7 @@ export function NewVersionForm({
   return (
     <>
       <form
-        id="new-version-form"
+        id="new-configuration-form"
         className="flex flex-1 flex-col gap-6"
         onSubmit={(e) => {
           e.preventDefault();
@@ -187,7 +189,7 @@ export function NewVersionForm({
         <FormSection
           step={1}
           title="Template and validity"
-          description="Choose the template and validity period that this version will be created with."
+          description="Choose the template and validity period that this configuration will be created with."
           className="shrink-0"
         >
           <Card size="sm" className="gap-4 bg-muted/40 px-4 shadow-none">
@@ -208,7 +210,7 @@ export function NewVersionForm({
               <form.Subscribe selector={(state) => state.values.validity}>
                 {(validity) => (
                   <DateRangeInputs
-                    id="new-version-validity"
+                    id="new-configuration-validity"
                     className="grid sm:grid-cols-2"
                     value={validity}
                     errors={getValidity(validity).errors}
@@ -316,8 +318,8 @@ export function NewVersionForm({
                   </span>
                   <form.AppForm>
                     <form.SubmitButton
-                      label="Create version"
-                      formId="new-version-form"
+                      label="Create configuration"
+                      formId="new-configuration-form"
                       pending={isCreating}
                       disabled={
                         isLoadingTemplate ||
@@ -344,9 +346,9 @@ export function NewVersionForm({
       <ConfirmDialog
         open={payload !== null}
         onOpenChange={() => setPayload(null)}
-        title="Create the new version?"
+        title="Create the new configuration?"
         icon={<FilePlus />}
-        description="The version will be created with the current configuration."
+        description="The configuration will be created with the current settings."
         onConfirm={() => payload && createVersion(payload)}
         confirmText="Create"
         variant="default"

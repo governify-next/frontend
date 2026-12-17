@@ -66,7 +66,7 @@ const permissionCatalog: Record<
   [CollectionPermission.AUTO_TRACKING]: {
     label: "Toggle tracking",
     description:
-      "Start or stop the automatic tracking of an agreement version.",
+      "Start or stop the automatic tracking of an agreement configuration.",
     icon: <Play />,
   },
   [CollectionPermission.TRACK_PERIOD]: {
@@ -80,13 +80,13 @@ const permissionCatalog: Record<
     icon: <Activity />,
   },
   [CollectionPermission.TERMINATE_VERSION]: {
-    label: "Terminate version",
-    description: "End the active version of the agreement.",
+    label: "Terminate configuration",
+    description: "End the active configuration of the agreement.",
     icon: <PowerOff />,
   },
   [CollectionPermission.DELETE]: {
     label: "Delete collection",
-    description: "Remove the collection and all its versions.",
+    description: "Remove the collection and all its configurations.",
     icon: <Trash2 />,
   },
 };

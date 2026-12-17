@@ -53,7 +53,7 @@ export const GuaranteeSection = withForm({
               {configurationIndexes.length === 0 && (
                 <p className="text-muted-foreground">
                   No configurations. This guarantee won&apos;t be tracked in
-                  this version.
+                  this configuration.
                 </p>
               )}
               {configurationIndexes.map((configurationIndex) => (

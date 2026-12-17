@@ -104,10 +104,14 @@ export function AgreementVersionInfo({
       collection._id,
     );
     if (!result.ok) {
-      toast.error("Failed to terminate the active version. Please try again.");
+      toast.error(
+        "Failed to terminate the active configuration. Please try again.",
+      );
       return;
     }
-    toast.success(`Version ${version.versionNumber} terminated successfully.`);
+    toast.success(
+      `Configuration ${version.versionNumber} terminated successfully.`,
+    );
     router.refresh();
   };
 
@@ -146,7 +150,7 @@ export function AgreementVersionInfo({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="grow">
-                  Version {version.versionNumber}
+                  Configuration {version.versionNumber}
                   {isActive && <Badge variant="secondary">Active</Badge>}
                   <ChevronDown />
                 </Button>
@@ -171,7 +175,7 @@ export function AgreementVersionInfo({
                         )
                       }
                     >
-                      Version {candidate.versionNumber}
+                      Configuration {candidate.versionNumber}
                       <span className="ml-auto flex items-center gap-2">
                         {candidate.versionNumber === activeNumber && (
                           <Badge variant="secondary">Active</Badge>
@@ -265,13 +269,13 @@ export function AgreementVersionInfo({
               isActive && (
                 <Button
                   variant="destructive"
-                  title="Terminate version"
-                  aria-label="Terminate version"
+                  title="Terminate configuration"
+                  aria-label="Terminate configuration"
                   onClick={() => setOpenTerminateDialog(true)}
                 >
                   <PowerOff />
                   <ResponsiveLabel
-                    label="Terminate version"
+                    label="Terminate configuration"
                     shortLabel="Terminate"
                   />
                 </Button>
@@ -294,7 +298,7 @@ export function AgreementVersionInfo({
               />
               <CardDescription>
                 Here you can find the guarantees included in this agreement
-                version. Click on one to see its objective and metrics.
+                configuration. Click on one to see its objective and metrics.
               </CardDescription>
             </div>
           </CardHeader>
@@ -320,9 +324,9 @@ export function AgreementVersionInfo({
       <ConfirmDialog
         open={openTerminateDialog}
         onOpenChange={() => setOpenTerminateDialog(false)}
-        title="Terminate the active version?"
+        title="Terminate the active configuration?"
         icon={<Ban />}
-        description="This will terminate the currently auditable version."
+        description="This will terminate the currently auditable configuration."
         onConfirm={handleTerminateVersion}
         confirmText="Confirm"
       />

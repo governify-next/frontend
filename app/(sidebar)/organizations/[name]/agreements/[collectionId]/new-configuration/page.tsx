@@ -10,7 +10,7 @@ import {
   loadAgreementVersionSearchParams,
   serializeAgreementVersionSearchParams,
 } from "../search-params";
-import { NewVersionForm } from "./_components/new-version-form";
+import { NewVersionForm } from "./_components/new-configuration-form";
 import { BackToAgreementButton } from "./_components/back-button";
 import { loadNewVersionSearchParams } from "./search-params";
 
@@ -26,7 +26,7 @@ export default async function NewAgreementVersionPage({
   const agreementPath = `/organizations/${name}/agreements/${collectionId}`;
   const agreementSearchParams = await loadAgreementVersionSearchParams(
     searchParams,
-    `${agreementPath}/new-version`,
+    `${agreementPath}/new-configuration`,
   );
   const { origin } = loadNewVersionSearchParams(await searchParams);
 
@@ -66,8 +66,8 @@ export default async function NewAgreementVersionPage({
 
   return (
     <PageContent
-      title="Create a new version"
-      description="Follow the steps below to set up a new version of this agreement."
+      title="Create a new configuration"
+      description="Follow the steps below to set up a new configuration of this agreement."
       className="flex-1"
       actions={
         <BackToAgreementButton

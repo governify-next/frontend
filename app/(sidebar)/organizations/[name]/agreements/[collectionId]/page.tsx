@@ -56,7 +56,7 @@ export default async function AgreementDetailPage({
   if (collectionResult.data.agreementVersions.length === 0) {
     return (
       <ErrorPage
-        result={{ ok: false, status: 404, error: "No versions yet." }}
+        result={{ ok: false, status: 404, error: "No configurations yet." }}
         message="Something went wrong while loading the agreement."
       />
     );
@@ -128,7 +128,7 @@ export default async function AgreementDetailPage({
     return (
       <ErrorPage
         result={agreementFullVersionResult}
-        message="Something went wrong while loading the agreement version."
+        message="Something went wrong while loading the agreement configuration."
       />
     );
   }
