@@ -8,6 +8,7 @@ import {
   IOrganizationPayload,
   IRole,
   IRolePayload,
+  IRoleWithMembers,
 } from "@/types/organization";
 import { apiFetcher } from "../../lib/utils/fetcher";
 import { cache } from "react";
@@ -104,6 +105,13 @@ export const isUserAdminOfOrganization = cache(async (orgName: string) => {
     { method: "GET" },
   );
 });
+
+export const getOrganizationRoles = async (orgName: string) => {
+  return await apiFetcher<IRoleWithMembers[]>(
+    `${bootEnv.SCOPE_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/roles`,
+    { method: "GET" },
+  );
+};
 
 export const generateOrganizationInviteToken = async (orgName: string) => {
   return await apiFetcher<string>(

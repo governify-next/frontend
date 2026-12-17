@@ -3,11 +3,9 @@ import {
   getAgreementVersionByCollection,
   getAgreementVersionGrafanaDashboard,
   getAgreementVersionCompliance,
-  getCollectionPermissions,
   getStateTasksForAgreementVersion,
 } from "@/data/agreements/fetch";
 import { getAgreementVersionState } from "@/data/agreements/actions";
-import { getOrganization } from "@/data/organizations/fetch";
 import { isUserAdminOfOrganization } from "@/data/organizations/actions";
 import { ErrorPage } from "@/components/errors";
 import { AgreementDetail } from "./detail";
@@ -35,13 +33,11 @@ export default async function AgreementDetailPage({
     `/organizations/${name}/agreements/${collectionId}`,
   );
 
-  const [collectionResult, organizationResult, adminResult, currentUserResult] =
-    await Promise.all([
-      getAgreementCollection(orgName, collectionId),
-      getOrganization(orgName),
-      isUserAdminOfOrganization(orgName),
-      getCurrentUser(),
-    ]);
+  const [collectionResult, adminResult, currentUserResult] = await Promise.all([
+    getAgreementCollection(orgName, collectionId),
+    isUserAdminOfOrganization(orgName),
+    getCurrentUser(),
+  ]);
 
   if (!collectionResult.ok) {
     return (
@@ -73,34 +69,27 @@ export default async function AgreementDetailPage({
       candidate.versionNumber > max.versionNumber ? candidate : max,
     );
 
-  const [
-    stateTasksResult,
-    agreementFullVersionResult,
-    permissionsResult,
-    grafanaDashboardResult,
-  ] = await Promise.all([
-    getStateTasksForAgreementVersion(
-      orgName,
-      collection.scopeId,
-      collection._id,
-      version.versionNumber,
-    ),
-    getAgreementVersionByCollection(
-      orgName,
-      collection.scopeId,
-      collection._id,
-      version.versionNumber,
-    ),
-    adminResult.ok && adminResult.data.isAdmin
-      ? getCollectionPermissions(orgName, collection._id)
-      : null,
-    getAgreementVersionGrafanaDashboard(
-      orgName,
-      collection.scopeId,
-      collection._id,
-      version.versionNumber,
-    ),
-  ]);
+  const [stateTasksResult, agreementFullVersionResult, grafanaDashboardResult] =
+    await Promise.all([
+      getStateTasksForAgreementVersion(
+        orgName,
+        collection.scopeId,
+        collection._id,
+        version.versionNumber,
+      ),
+      getAgreementVersionByCollection(
+        orgName,
+        collection.scopeId,
+        collection._id,
+        version.versionNumber,
+      ),
+      getAgreementVersionGrafanaDashboard(
+        orgName,
+        collection.scopeId,
+        collection._id,
+        version.versionNumber,
+      ),
+    ]);
 
   if (!stateTasksResult.ok) {
     return (
@@ -145,8 +134,7 @@ export default async function AgreementDetailPage({
         collection._id,
         version.versionNumber,
       )}
-      roles={organizationResult.ok ? organizationResult.data.roles : []}
-      permissions={permissionsResult?.ok ? permissionsResult.data : null}
+      isAdmin={adminResult.ok && adminResult.data.isAdmin}
       grafanaUrl={
         grafanaDashboardResult.ok
           ? grafanaDashboardResult.data.grafanaUrl

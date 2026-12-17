@@ -21,6 +21,8 @@ const buttonVariants = cva(
           "bg-amber/10 text-amber hover:bg-amber/20 focus-visible:border-amber/40 focus-visible:ring-amber/20 dark:bg-amber/20 dark:hover:bg-amber/30 dark:focus-visible:ring-amber/40",
         success:
           "bg-success/10 text-success hover:bg-success/20 focus-visible:border-success/40 focus-visible:ring-success/20 dark:bg-success/20 dark:hover:bg-success/30 dark:focus-visible:ring-success/40",
+        violet:
+          "bg-violet/10 text-violet hover:bg-violet/20 focus-visible:border-violet/40 focus-visible:ring-violet/20 dark:bg-violet/20 dark:hover:bg-violet/30 dark:focus-visible:ring-violet/40",
         primaryLight:
           "bg-primary/10 text-primary hover:bg-primary/20 focus-visible:border-primary/40 focus-visible:ring-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30 dark:focus-visible:ring-primary/40",
         primarySoft:

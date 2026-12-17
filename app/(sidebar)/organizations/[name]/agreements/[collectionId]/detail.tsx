@@ -6,9 +6,7 @@ import {
   CollectionPermission,
   IAgreementCollectionWithActions,
   IAgreementVersion,
-  ICollectionPermissions,
 } from "@/types/agreement";
-import { IRole } from "@/types/organization";
 import { Result } from "@/lib/utils/fetcher";
 import { getValidityEnd } from "@/lib/utils/validity";
 import { IComplianceData, IComplianceState } from "@/types/compliance";
@@ -25,8 +23,7 @@ export function AgreementDetail({
   range,
   compliance,
   getState,
-  roles,
-  permissions,
+  isAdmin,
   grafanaUrl,
   showIdentifiers,
 }: {
@@ -37,8 +34,7 @@ export function AgreementDetail({
   range: { from: Date; to: Date };
   compliance: Promise<Result<IComplianceData>>;
   getState: (stateId: string) => Promise<Result<IComplianceState>>;
-  roles: IRole[];
-  permissions: ICollectionPermissions | null;
+  isAdmin: boolean;
   grafanaUrl: string | null;
   showIdentifiers: boolean;
 }) {
@@ -93,8 +89,7 @@ export function AgreementDetail({
         <AgreementCollectionDetails
           orgName={orgName}
           collection={collection}
-          roles={roles}
-          permissions={permissions}
+          isAdmin={isAdmin}
         />
 
         <AgreementVersionInfo

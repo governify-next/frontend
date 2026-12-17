@@ -1,4 +1,5 @@
 import { getAgreementCollections } from "@/data/agreements/fetch";
+import { isUserAdminOfOrganization } from "@/data/organizations/actions";
 import { ErrorPage } from "@/components/errors";
 import { AgreementsList } from "./list";
 
@@ -10,7 +11,10 @@ export default async function OrganizationAgreementsPage({
   const { name } = await params;
   const orgName = decodeURIComponent(name);
 
-  const result = await getAgreementCollections(orgName);
+  const [result, adminResult] = await Promise.all([
+    getAgreementCollections(orgName),
+    isUserAdminOfOrganization(orgName),
+  ]);
   if (!result.ok) {
     return (
       <ErrorPage
@@ -20,5 +24,11 @@ export default async function OrganizationAgreementsPage({
     );
   }
 
-  return <AgreementsList orgName={orgName} collections={result.data} />;
+  return (
+    <AgreementsList
+      orgName={orgName}
+      collections={result.data}
+      isAdmin={adminResult.ok && adminResult.data.isAdmin}
+    />
+  );
 }

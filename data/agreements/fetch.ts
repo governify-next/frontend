@@ -3,7 +3,6 @@ import {
   IAgreementCollectionWithActions,
   IAgreementTemplate,
   IAgreementVersion,
-  ICollectionPermissions,
   ISignature,
   ITask,
 } from "@/types/agreement";
@@ -137,16 +136,6 @@ export const getAgreementVersionGrafanaDashboard = async (
 ) => {
   return await apiFetcher<{ grafanaUrl: string }>(
     `${bootEnv.REPORTER_SERVICE_URL}/api/v1/dashboards/organizations/${encodeURIComponent(orgName)}/scopes/${encodeURIComponent(scopeId)}/agreementCollections/${encodeURIComponent(agColId)}/agreementVersions/${agVersionNumber}`,
-    { method: "GET" },
-  );
-};
-
-export const getCollectionPermissions = async (
-  orgName: string,
-  agColId: string,
-) => {
-  return await apiFetcher<ICollectionPermissions>(
-    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/agreementCollections/${encodeURIComponent(agColId)}/permissions`,
     { method: "GET" },
   );
 };

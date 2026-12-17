@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQueryStates } from "nuqs";
-import { Plus } from "lucide-react";
+import { Plus, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   CollectionPermission,
   IAgreementCollectionWithActions,
-  ICollectionPermissions,
 } from "@/types/agreement";
-import { IRole } from "@/types/organization";
 import { CollectionPermissionsDialog } from "./permissions-dialog";
 import {
   agreementVersionSearchParams,
@@ -20,13 +18,11 @@ import {
 export function AgreementCollectionDetails({
   orgName,
   collection,
-  roles,
-  permissions,
+  isAdmin,
 }: {
   orgName: string;
   collection: IAgreementCollectionWithActions;
-  roles: IRole[];
-  permissions: ICollectionPermissions | null;
+  isAdmin: boolean;
 }) {
   const pathname = usePathname();
   const [searchParams] = useQueryStates(agreementVersionSearchParams);
@@ -55,13 +51,16 @@ export function AgreementCollectionDetails({
             </Link>
           </Button>
         )}
-        {permissions && (
+        {isAdmin && (
           <CollectionPermissionsDialog
             orgName={orgName}
             collectionId={collection._id}
-            roles={roles}
-            permissions={permissions}
-          />
+          >
+            <Button>
+              <ShieldCheck />
+              Manage permissions
+            </Button>
+          </CollectionPermissionsDialog>
         )}
       </div>
     </div>

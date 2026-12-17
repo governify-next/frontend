@@ -124,6 +124,16 @@ export const getAgreementVersionState = async (
   );
 };
 
+export const getCollectionPermissions = async (
+  orgName: string,
+  collectionId: string,
+) => {
+  return await apiFetcher<ICollectionPermissions>(
+    `${bootEnv.REGISTRY_SERVICE_URL}/api/v1/organizations/${encodeURIComponent(orgName)}/agreementCollections/${encodeURIComponent(collectionId)}/permissions`,
+    { method: "GET" },
+  );
+};
+
 export const updateCollectionPermissions = async (
   orgName: string,
   collectionId: string,

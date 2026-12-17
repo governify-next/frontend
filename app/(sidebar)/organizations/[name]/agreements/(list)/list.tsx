@@ -3,7 +3,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { FileText, Pencil, Play, Plus, Square } from "lucide-react";
+import {
+  FileText,
+  Pencil,
+  Play,
+  Plus,
+  ShieldCheck,
+  Square,
+} from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -25,6 +32,7 @@ import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
 import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { EditAgreementDialog } from "./_components/edit-form";
+import { CollectionPermissionsDialog } from "../[collectionId]/_components/permissions-dialog";
 import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
 
 const trackingColor = (active: boolean) =>
@@ -48,9 +56,11 @@ function TrackingLegend() {
 export function AgreementsList({
   orgName,
   collections,
+  isAdmin,
 }: {
   orgName: string;
   collections: (IAgreementCollectionWithActions & { autoTracking: boolean })[];
+  isAdmin: boolean;
 }) {
   const router = useRouter();
   const [collectionToEdit, setCollectionToEdit] =
@@ -198,7 +208,7 @@ export function AgreementsList({
                   CollectionPermission.CREATE_VERSION
                 ] && (
                   <Button
-                    variant="primaryLight"
+                    variant="violet"
                     size="icon-sm"
                     title="New configuration"
                     aria-label={`New configuration of agreement ${title}`}
@@ -213,6 +223,21 @@ export function AgreementsList({
                       <Plus />
                     </Link>
                   </Button>
+                )}
+                {isAdmin && (
+                  <CollectionPermissionsDialog
+                    orgName={orgName}
+                    collectionId={collection._id}
+                  >
+                    <Button
+                      variant="primaryLight"
+                      size="icon-sm"
+                      title="Manage permissions"
+                      aria-label={`Manage permissions of agreement ${title}`}
+                    >
+                      <ShieldCheck />
+                    </Button>
+                  </CollectionPermissionsDialog>
                 )}
               </ItemActions>
             </Item>

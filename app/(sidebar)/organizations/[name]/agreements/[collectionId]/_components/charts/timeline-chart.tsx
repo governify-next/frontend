@@ -542,7 +542,10 @@ function EvidencesPopover({
               onValueChange={setOpenMetric}
             >
               {result.data.metrics.map((metric) => (
-                <AccordionItem key={metric.metricName} value={metric.metricName}>
+                <AccordionItem
+                  key={metric.metricName}
+                  value={metric.metricName}
+                >
                   <AccordionTrigger className="items-center gap-2 py-2">
                     <span className="flex-1">
                       {metrics.find(

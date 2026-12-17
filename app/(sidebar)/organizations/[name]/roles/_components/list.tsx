@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ItemList } from "@/components/item/item-list";
-import { IRole, IRolePayload } from "@/types/organization";
+import { IRolePayload, IRoleWithMembers } from "@/types/organization";
 import { formatCompactNumber, pluralize } from "@/lib/utils/formatter";
 import {
   deleteOrganizationRole,
@@ -29,7 +29,7 @@ export function RolesList({
   roles,
 }: {
   orgName: string;
-  roles: (IRole & { members: number })[];
+  roles: IRoleWithMembers[];
 }) {
   const router = useRouter();
   const [roleToDelete, setRoleToDelete] = useState<string | null>(null);

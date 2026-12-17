@@ -3,7 +3,7 @@ export interface IOrganization {
   name: string;
   displayName?: string;
   description: string;
-  roles: (IRole & { members: number })[];
+  roles: IRoleWithMembers[];
   members: number;
   scopes: number;
   collections: number;
@@ -33,6 +33,10 @@ export interface IRole {
   name: string;
   description: string;
   color: string;
+}
+
+export interface IRoleWithMembers extends IRole {
+  members: number;
 }
 
 export type IRolePayload = Pick<IRole, "name" | "description" | "color">;

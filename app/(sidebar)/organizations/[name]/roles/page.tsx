@@ -1,6 +1,6 @@
 import { RolesList } from "./_components/list";
 import { ErrorPage } from "@/components/errors";
-import { getOrganization } from "@/data/organizations/fetch";
+import { getOrganizationRoles } from "@/data/organizations/actions";
 
 export default async function OrganizationRolesPage({
   params,
@@ -10,7 +10,7 @@ export default async function OrganizationRolesPage({
   const { name } = await params;
   const orgName = decodeURIComponent(name);
 
-  const result = await getOrganization(orgName);
+  const result = await getOrganizationRoles(orgName);
 
   if (!result.ok) {
     return (
@@ -21,7 +21,5 @@ export default async function OrganizationRolesPage({
     );
   }
 
-  const roles = result.data.roles;
-
-  return <RolesList orgName={orgName} roles={roles} />;
+  return <RolesList orgName={orgName} roles={result.data} />;
 }
