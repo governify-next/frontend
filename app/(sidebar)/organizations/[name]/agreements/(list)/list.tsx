@@ -25,7 +25,7 @@ import { updateAgreementCollection } from "@/data/agreements/actions";
 import { cn } from "@/lib/utils/cn";
 import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { EditAgreementDialog } from "./_components/edit-form";
-import { serializeNewVersionSearchParams } from "../[collectionId]/new-configuration/search-params";
+import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
 
 const trackingColor = (active: boolean) =>
   active ? "bg-success" : "bg-muted-foreground/30";
@@ -206,7 +206,7 @@ export function AgreementsList({
                   >
                     <Link
                       href={serializeNewVersionSearchParams(
-                        `/organizations/${orgName}/agreements/${collection._id}/new-configuration`,
+                        `/organizations/${orgName}/agreements/${collection._id}/new-version`,
                         { origin: "list" },
                       )}
                     >

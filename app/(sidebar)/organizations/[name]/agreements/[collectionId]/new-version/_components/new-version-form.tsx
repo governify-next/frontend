@@ -44,7 +44,7 @@ import {
 import { FormSection } from "./form-section";
 import { TemplateCombobox } from "./template-combobox";
 import { TimezoneCombobox } from "./timezone-combobox";
-import { NewVersionSectionNav } from "./new-configuration-section-nav";
+import { NewVersionSectionNav } from "./new-version-section-nav";
 import { DataSourcesSection } from "./data-sources-section";
 import { GuaranteeSection } from "./guarantee-section";
 
@@ -179,7 +179,7 @@ export function NewVersionForm({
   return (
     <>
       <form
-        id="new-configuration-form"
+        id="new-version-form"
         className="flex flex-1 flex-col gap-6"
         onSubmit={(e) => {
           e.preventDefault();
@@ -210,7 +210,7 @@ export function NewVersionForm({
               <form.Subscribe selector={(state) => state.values.validity}>
                 {(validity) => (
                   <DateRangeInputs
-                    id="new-configuration-validity"
+                    id="new-version-validity"
                     className="grid sm:grid-cols-2"
                     value={validity}
                     errors={getValidity(validity).errors}
@@ -319,7 +319,7 @@ export function NewVersionForm({
                   <form.AppForm>
                     <form.SubmitButton
                       label="Create configuration"
-                      formId="new-configuration-form"
+                      formId="new-version-form"
                       pending={isCreating}
                       disabled={
                         isLoadingTemplate ||

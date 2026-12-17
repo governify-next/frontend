@@ -11,7 +11,7 @@ import {
   loadAgreementVersionSearchParams,
   serializeAgreementVersionSearchParams,
 } from "../search-params";
-import { NewVersionForm } from "./_components/new-configuration-form";
+import { NewVersionForm } from "./_components/new-version-form";
 import { BackToAgreementButton } from "./_components/back-button";
 import { loadNewVersionSearchParams } from "./search-params";
 
@@ -27,7 +27,7 @@ export default async function NewAgreementVersionPage({
   const agreementPath = `/organizations/${name}/agreements/${collectionId}`;
   const agreementSearchParams = await loadAgreementVersionSearchParams(
     searchParams,
-    `${agreementPath}/new-configuration`,
+    `${agreementPath}/new-version`,
   );
   const { origin } = loadNewVersionSearchParams(await searchParams);
 

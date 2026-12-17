@@ -46,7 +46,7 @@ export function AgreementCollectionDetails({
           <Button variant="outline" asChild>
             <Link
               href={serializeAgreementVersionSearchParams(
-                `${pathname}/new-configuration`,
+                `${pathname}/new-version`,
                 searchParams,
               )}
             >
