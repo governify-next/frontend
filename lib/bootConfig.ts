@@ -6,6 +6,7 @@ export const bootEnv = {
   GOV_LOG_LEVEL: process.env.GOV_LOG_LEVEL || "INFO",
   GOV_SERVICE_NAME: process.env.GOV_SERVICE_NAME || "frontend",
   PORT: process.env.PORT || "3000",
+  FRONTEND_APP_NAME: process.env.FRONTEND_APP_NAME?.trim() || "Bluejay",
 
   // Internal service URLs
   AUTHENTICATOR_SERVICE_URL:
@@ -17,6 +18,11 @@ export const bootEnv = {
     process.env.REGISTRY_SERVICE_URL || "http://localhost:5902",
   REPORTER_SERVICE_URL:
     process.env.REPORTER_SERVICE_URL || "http://localhost:5905",
+
+  // InfluxDB
+  INFLUX_URL: process.env.INFLUX_URL || "http://localhost:8181",
+  INFLUX_TOKEN: process.env.INFLUX_TOKEN || "",
+  INFLUX_DATABASE: process.env.INFLUX_DATABASE || "governify-next",
 
   // Cookie settings
   AUTH_ACCESS_COOKIE_NAME:

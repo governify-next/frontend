@@ -20,6 +20,7 @@ export function ConfirmDialog({
   icon,
   onConfirm,
   confirmText = "Delete",
+  variant = "destructive",
 }: {
   open: boolean;
   onOpenChange: () => void;
@@ -28,12 +29,19 @@ export function ConfirmDialog({
   icon?: React.ReactNode;
   onConfirm: () => void;
   confirmText?: string;
+  variant?: "destructive" | "default";
 }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
-          <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
+          <AlertDialogMedia
+            className={
+              variant === "destructive"
+                ? "bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive"
+                : "bg-primary/10 text-primary dark:bg-primary/20"
+            }
+          >
             {icon ?? <Trash2Icon />}
           </AlertDialogMedia>
           <AlertDialogTitle>{title}</AlertDialogTitle>
@@ -41,7 +49,7 @@ export function ConfirmDialog({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={onConfirm}>
+          <AlertDialogAction variant={variant} onClick={onConfirm}>
             {confirmText}
           </AlertDialogAction>
         </AlertDialogFooter>
