@@ -157,7 +157,7 @@ export function AgreementsList({
                 </div>
                 <Separator
                   orientation="vertical"
-                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:block"
+                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:not-last:block"
                 />
                 {collection.allowedActions[CollectionPermission.EDIT] && (
                   <Button
