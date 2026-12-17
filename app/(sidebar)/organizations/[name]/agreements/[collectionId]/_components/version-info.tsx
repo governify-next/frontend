@@ -31,7 +31,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  CalculationState,
   CollectionPermission,
   IAgreementCollectionWithActions,
   IAgreementVersion,
@@ -48,7 +47,6 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Separator } from "@/components/ui/separator";
 import { TransitionStartFunction, useState } from "react";
-import { cn } from "@/lib/utils/cn";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ManualStatesDialog } from "./manual-states-dialog";
 import { AgreementVersionSignatures } from "./signatures";
@@ -60,7 +58,7 @@ export function AgreementVersionInfo({
   collection,
   version,
   orgName,
-  calculationState,
+  isTracking,
   signatures,
   range,
   compliance,
@@ -73,7 +71,7 @@ export function AgreementVersionInfo({
   collection: IAgreementCollectionWithActions;
   version: IAgreementVersion;
   orgName: string;
-  calculationState: CalculationState;
+  isTracking: boolean;
   signatures: ISignature[];
   range: { from: Date; to: Date };
   compliance: Promise<Result<IComplianceData>>;
@@ -95,7 +93,6 @@ export function AgreementVersionInfo({
   const isActive = version.versionNumber === activeNumber;
 
   const end = getValidityEnd(version.contract.validity);
-  const isOngoing = end > new Date();
 
   const handleTerminateVersion = async () => {
     const result = await terminateAgreementVersion(
@@ -192,52 +189,6 @@ export function AgreementVersionInfo({
             </CardTitle>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {isOngoing && (
-              <div className="items-center gap-2 hidden @5xl/main:flex">
-                <span
-                  className={cn(
-                    "size-1.5 rounded-full",
-                    calculationState === CalculationState.NO_TASKS
-                      ? "bg-red-600"
-                      : "bg-green-600",
-                  )}
-                  aria-hidden
-                />
-                <span className="text-xs text-muted-foreground">
-                  {calculationState === CalculationState.NO_TASKS
-                    ? "No tasks running"
-                    : calculationState === CalculationState.ALL_TASKS_ENABLED
-                      ? "All tasks running"
-                      : "Some tasks running"}
-                </span>
-              </div>
-            )}
-            {canToggleTracking(collection, version) &&
-              (calculationState === CalculationState.NO_TASKS ? (
-                <Button
-                  variant="outline"
-                  title="Start tracking"
-                  aria-label="Start tracking"
-                  onClick={() =>
-                    toggleTracking(collection, version.versionNumber, true)
-                  }
-                >
-                  <Play />
-                  <ResponsiveLabel label="Start tracking" shortLabel="Start" />
-                </Button>
-              ) : (
-                <Button
-                  variant="outline"
-                  title="Stop tracking"
-                  aria-label="Stop tracking"
-                  onClick={() =>
-                    toggleTracking(collection, version.versionNumber, false)
-                  }
-                >
-                  <Square />
-                  <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
-                </Button>
-              ))}
             {allowedActions[CollectionPermission.TRACK_PERIOD] && (
               <Button
                 variant="outline"
@@ -265,6 +216,32 @@ export function AgreementVersionInfo({
                 </a>
               </Button>
             )}
+            {canToggleTracking(collection, version) &&
+              (!isTracking ? (
+                <Button
+                  variant="success"
+                  title="Start tracking"
+                  aria-label="Start tracking"
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, true)
+                  }
+                >
+                  <Play />
+                  <ResponsiveLabel label="Start tracking" shortLabel="Start" />
+                </Button>
+              ) : (
+                <Button
+                  variant="destructive"
+                  title="Stop tracking"
+                  aria-label="Stop tracking"
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, false)
+                  }
+                >
+                  <Square />
+                  <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
+                </Button>
+              ))}
             {allowedActions[CollectionPermission.TERMINATE_VERSION] &&
               isActive && (
                 <Button

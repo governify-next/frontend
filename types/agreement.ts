@@ -103,12 +103,6 @@ export interface ITask {
   interval: number;
 }
 
-export enum CalculationState {
-  NO_TASKS = "NO_TASKS",
-  ALL_TASKS_ENABLED = "ALL_TASKS_ENABLED",
-  SOME_TASKS_DISABLED = "SOME_TASKS_DISABLED",
-}
-
 export type IAgreementCollectionPayload = Pick<
   IAgreementCollection,
   "name" | "displayName" | "description"

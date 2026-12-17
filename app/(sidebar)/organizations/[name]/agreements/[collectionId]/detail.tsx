@@ -3,7 +3,6 @@
 import { useState, useTransition } from "react";
 import { useQueryStates } from "nuqs";
 import {
-  CalculationState,
   CollectionPermission,
   IAgreementCollectionWithActions,
   IAgreementVersion,
@@ -21,7 +20,7 @@ import { agreementVersionSearchParams } from "./search-params";
 export function AgreementDetail({
   orgName,
   collection,
-  calculationState,
+  isTracking,
   version,
   range,
   compliance,
@@ -33,7 +32,7 @@ export function AgreementDetail({
 }: {
   orgName: string;
   collection: IAgreementCollectionWithActions;
-  calculationState: CalculationState;
+  isTracking: boolean;
   version: IAgreementVersion;
   range: { from: Date; to: Date };
   compliance: Promise<Result<IComplianceData>>;
@@ -102,7 +101,7 @@ export function AgreementDetail({
           collection={collection}
           version={version}
           orgName={orgName}
-          calculationState={calculationState}
+          isTracking={isTracking}
           signatures={signatures}
           range={range}
           compliance={compliance}

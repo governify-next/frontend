@@ -13,7 +13,6 @@ import { ErrorPage } from "@/components/errors";
 import { AgreementDetail } from "./detail";
 import { loadAgreementVersionSearchParams } from "./search-params";
 import { SearchParams } from "nuqs/server";
-import { CalculationState, ITask } from "@/types/agreement";
 import { getDefaultComplianceRange } from "@/lib/utils/validity";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SystemRole } from "@/types/user";
@@ -112,17 +111,7 @@ export default async function AgreementDetailPage({
     );
   }
 
-  const getCalculationState = (stateTasks: ITask[]) => {
-    if (stateTasks.length === 0 || stateTasks.every((task) => !task.enabled)) {
-      return CalculationState.NO_TASKS;
-    }
-    if (stateTasks.every((task) => task.enabled)) {
-      return CalculationState.ALL_TASKS_ENABLED;
-    }
-    return CalculationState.SOME_TASKS_DISABLED;
-  };
-
-  const calculationState = getCalculationState(stateTasksResult.data);
+  const isTracking = stateTasksResult.data.some((task) => task.enabled);
 
   if (!agreementFullVersionResult.ok) {
     return (
@@ -145,7 +134,7 @@ export default async function AgreementDetailPage({
     <AgreementDetail
       orgName={orgName}
       collection={collectionResult.data}
-      calculationState={calculationState}
+      isTracking={isTracking}
       version={agreementFullVersionResult.data}
       range={range}
       compliance={compliance}
