@@ -212,6 +212,32 @@ export function AgreementVersionInfo({
                 </span>
               </div>
             )}
+            {canToggleTracking(collection, version) &&
+              (calculationState === CalculationState.NO_TASKS ? (
+                <Button
+                  variant="outline"
+                  title="Start tracking"
+                  aria-label="Start tracking"
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, true)
+                  }
+                >
+                  <Play />
+                  <ResponsiveLabel label="Start tracking" shortLabel="Start" />
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  title="Stop tracking"
+                  aria-label="Stop tracking"
+                  onClick={() =>
+                    toggleTracking(collection, version.versionNumber, false)
+                  }
+                >
+                  <Square />
+                  <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
+                </Button>
+              ))}
             {allowedActions[CollectionPermission.TRACK_PERIOD] && (
               <Button
                 variant="outline"
@@ -239,32 +265,6 @@ export function AgreementVersionInfo({
                 </a>
               </Button>
             )}
-            {canToggleTracking(collection, version) &&
-              (calculationState === CalculationState.NO_TASKS ? (
-                <Button
-                  variant="success"
-                  title="Start tracking"
-                  aria-label="Start tracking"
-                  onClick={() =>
-                    toggleTracking(collection, version.versionNumber, true)
-                  }
-                >
-                  <Play />
-                  <ResponsiveLabel label="Start tracking" shortLabel="Start" />
-                </Button>
-              ) : (
-                <Button
-                  variant="destructive"
-                  title="Stop tracking"
-                  aria-label="Stop tracking"
-                  onClick={() =>
-                    toggleTracking(collection, version.versionNumber, false)
-                  }
-                >
-                  <Square />
-                  <ResponsiveLabel label="Stop tracking" shortLabel="Stop" />
-                </Button>
-              ))}
             {allowedActions[CollectionPermission.TERMINATE_VERSION] &&
               isActive && (
                 <Button
