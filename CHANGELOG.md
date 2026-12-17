@@ -1,5 +1,64 @@
 # Changelog
 
+## [1.5.0](https://github.com/governify-next/frontend/compare/v1.4.0...v1.5.0) (2026-12-17)
+
+
+### Features
+
+* absolute quick ranges in time range picker ([8565639](https://github.com/governify-next/frontend/commit/8565639cf9bdadf2fb514b79bb0091206e602d63))
+* adapt users visualization and improve layout handling ([e6e79f0](https://github.com/governify-next/frontend/commit/e6e79f0a9c54bf3e969d689019419684e4e2d83c))
+* add brush in timeline charts ([487fa5c](https://github.com/governify-next/frontend/commit/487fa5c05fa7e2954112837fe45a653571c0d353))
+* add complianceStatus to popover points in timeline ([c15a15e](https://github.com/governify-next/frontend/commit/c15a15e4746db54275b94640aa195781f53d9b4c))
+* add example environment configuration file ([3c30f85](https://github.com/governify-next/frontend/commit/3c30f856f3f49953ce34bb6e7be726897099f950))
+* add external link to evidence ([976b252](https://github.com/governify-next/frontend/commit/976b25208a98c9796f13355bbf85d64b9a72acd8))
+* add full popover for timeline points with tooltip refactor ([7c6d6d9](https://github.com/governify-next/frontend/commit/7c6d6d90cccc136a212ce023bd25edf568902015))
+* add metrics support and identifier display in agreement components ([e82fbdc](https://github.com/governify-next/frontend/commit/e82fbdcc8d650efdd3c65054952f709ec77fa795))
+* add metrics support and identifier display in agreement components ([56a2027](https://github.com/governify-next/frontend/commit/56a20278c21f3ffc96f95da95794a6e0fe195819))
+* **agreement:** add Grafana dashboard button ([6b9d065](https://github.com/governify-next/frontend/commit/6b9d06514d82c2b11e398b1c23b28fed991fb531))
+* **agreement:** dialog to create agreement collections ([7eb07a4](https://github.com/governify-next/frontend/commit/7eb07a47ff8a1d7bc6f6c14d3948c7f9a21fa1ec))
+* **agreement:** migrate influx queries from old reporter ([cd15558](https://github.com/governify-next/frontend/commit/cd15558c6785ce47451da2680b28231cf3fde79a))
+* **agreement:** replace compliance data fetching ([2cfb739](https://github.com/governify-next/frontend/commit/2cfb739f8305b195a39896f131de3905db5110b6))
+* **agreement:** secure agreement components via allowedAction conditional rendering ([7aea0b9](https://github.com/governify-next/frontend/commit/7aea0b9a461386d5d08217f7a4f6008436d21e04))
+* **agreements:** enhance agreement version visualization ([7240ec8](https://github.com/governify-next/frontend/commit/7240ec8ed0615bb231182a952747d502b902a3ad))
+* change color theme of charts ([c44423b](https://github.com/governify-next/frontend/commit/c44423bb4e5c1af240d8c79af333dfd90ca6f42b))
+* **collection-info:** update form visualization for consistency ([63d1711](https://github.com/governify-next/frontend/commit/63d171123b0ef52f0199c361c062c7ba6ad6b2c7))
+* **collections:** improve collection items visualization ([f231325](https://github.com/governify-next/frontend/commit/f23132582a7ee17245312f8762d7bf7c631e5245))
+* echarts integration ([05f505d](https://github.com/governify-next/frontend/commit/05f505d790b9dcb7f78752e4fa31746e87b8801c))
+* empty compontent for empty itemList ([7bf27fd](https://github.com/governify-next/frontend/commit/7bf27fdcbb41b94e969bfdae5d91f0813f637cdb))
+* enhance evidence display with collapsible details ([7902706](https://github.com/governify-next/frontend/commit/7902706f876ca824ab9ffc99bdcd652056c712a8))
+* evidences card ([d505ae3](https://github.com/governify-next/frontend/commit/d505ae31de68f024dee71cae60ba7d5db010e0e6))
+* first iteration for creating new agreement versions ([d6758e3](https://github.com/governify-next/frontend/commit/d6758e31eab0899a60c15879092a20071055ed65))
+* improve evidence URL display by adding title support ([69211b2](https://github.com/governify-next/frontend/commit/69211b28e700e8e1621dce1748de96bacf00a9b0))
+* improve user's table and dialog visualization ([0d5a242](https://github.com/governify-next/frontend/commit/0d5a242b9094916d42386c3181b37ecb7069b860))
+* integrate environment variable for frontend app name ([b43c7c5](https://github.com/governify-next/frontend/commit/b43c7c535132ca2ba651b519e911c5f65ae730db))
+* load management with skeletons and spinners ([59c5651](https://github.com/governify-next/frontend/commit/59c56512d71ba5e59859fbe65750ca778e40569d))
+* **members:** show role badges and inline role picker in members list ([acefda2](https://github.com/governify-next/frontend/commit/acefda2153ebe08ab5f7b1ac82b0f74169f432c3))
+* minor changes for responsive and visualization in organization tabs ([4b52c45](https://github.com/governify-next/frontend/commit/4b52c45d167f5e9773a9d6a4922daa32d1f03983))
+* minor responsive and enum format changes ([0f200c3](https://github.com/governify-next/frontend/commit/0f200c3ecfb9253ecacfbf82a9f803040fe1c20e))
+* new release ([6337f4c](https://github.com/governify-next/frontend/commit/6337f4cb10f815b41f921a239a528ef753f3c42b))
+* **organization:** add number of collection and change icons visualization ([a8643cb](https://github.com/governify-next/frontend/commit/a8643cb65db420c92fd8e1853f3a787bdfc9860e))
+* **permissions:** implement collection permissions management button in agreement view ([ef259ff](https://github.com/governify-next/frontend/commit/ef259ffccb6647763fc5e6585af7f0d1e89d9b92))
+* protect admin role in roles and add space in users table ([43bbd9a](https://github.com/governify-next/frontend/commit/43bbd9abef7b34ebb9da920fa43815e9bdca89f3))
+* redirect organization home page to agreements ([51ac64c](https://github.com/governify-next/frontend/commit/51ac64c1fee72664b65e1edad810d05fbb5605ca))
+* **roles:** enhance roles with new visualization, number of members and colors ([a556d99](https://github.com/governify-next/frontend/commit/a556d990369cffc1c3ca118f1a62d6b68121df9d))
+* **scopes:** enhance scopes with new visualization ensuring responsive ([3b55858](https://github.com/governify-next/frontend/commit/3b5585824e6b0d1545e2368f0734054f23b21439))
+* **settings:** enhance settings with new visualization ([4c4d691](https://github.com/governify-next/frontend/commit/4c4d691a756303d0a749d9d9c40d82429283ea65))
+* **users:** add destructive modals to remove sessions and disable users ([4ab3187](https://github.com/governify-next/frontend/commit/4ab3187aa605e546685a77a5c465159e195a52fa))
+* **users:** update createdBy to show username ([b4ced2c](https://github.com/governify-next/frontend/commit/b4ced2c1a5a70dec49534334936499fb27ac5d00))
+
+
+### Bug Fixes
+
+* add a virtual point to the charts to ensure the data on the y-axis is displayed. ([422ee53](https://github.com/governify-next/frontend/commit/422ee53c0babfa4dff1e4c2e7a832c8a07d79f0c))
+* avoid evidences popover collision of the last team guarantee with the botton of the page ([953068a](https://github.com/governify-next/frontend/commit/953068a243aa7330fe7aa8c8b17fee7821652561))
+* center icon in organization list ([4208483](https://github.com/governify-next/frontend/commit/4208483561cb8cd3d4bf07a278ebb0c548a587b2))
+* **queries:** add filter to keep the latest generation per state ([7994d1b](https://github.com/governify-next/frontend/commit/7994d1b9ab1df3ad974617114d79ee852ae7f95f))
+* remove grafanaUid from agreement version fetch response ([b81e11b](https://github.com/governify-next/frontend/commit/b81e11b7880238d001e35a74c2182b702d997a1b))
+* separate threshold and areas into an auxiliary series to ensure they are displayed when filtering signatures ([c86f90f](https://github.com/governify-next/frontend/commit/c86f90feda8aced03be0f8410693d24392a4b284))
+* shared popover for points overlapped by signature ([917be51](https://github.com/governify-next/frontend/commit/917be516a7125d3816de27693d3a52d6efced672))
+* **timeline-chart:** enhance evidence handling by adding support for … ([1a4d673](https://github.com/governify-next/frontend/commit/1a4d67358c5ba4e7e5cabe033480623afbef6395))
+* **timeline-chart:** enhance evidence handling by adding support for GitLab ([0735308](https://github.com/governify-next/frontend/commit/07353081d48c015790dde77d6f9c273a86a9216e))
+
 ## [1.4.0](https://github.com/governify-next/frontend/compare/v1.3.0...v1.4.0) (2026-09-29)
 
 
