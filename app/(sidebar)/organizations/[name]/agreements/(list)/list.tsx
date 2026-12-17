@@ -144,7 +144,7 @@ export function AgreementsList({
                 </span>
               </ItemContent>
               <ItemActions className="relative gap-1">
-                <div className="hidden text-xs text-muted-foreground @sm/main:block">
+                <div className="hidden text-xs text-muted-foreground @xl/main:block">
                   {collection.auditableVersionNumber !== null && (
                     <Badge variant="muted">
                       v{collection.auditableVersionNumber}
@@ -157,7 +157,7 @@ export function AgreementsList({
                 </div>
                 <Separator
                   orientation="vertical"
-                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:not-last:block"
+                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @xl/main:not-last:block"
                 />
                 {collection.allowedActions[CollectionPermission.EDIT] && (
                   <Button
