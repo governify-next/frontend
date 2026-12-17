@@ -6,7 +6,8 @@ import { useQueryStates } from "nuqs";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  IAgreementCollection,
+  CollectionPermission,
+  IAgreementCollectionWithActions,
   ICollectionPermissions,
 } from "@/types/agreement";
 import { IRole } from "@/types/organization";
@@ -23,7 +24,7 @@ export function AgreementCollectionDetails({
   permissions,
 }: {
   orgName: string;
-  collection: IAgreementCollection;
+  collection: IAgreementCollectionWithActions;
   roles: IRole[];
   permissions: ICollectionPermissions | null;
 }) {
@@ -41,17 +42,19 @@ export function AgreementCollectionDetails({
         </span>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="outline" asChild>
-          <Link
-            href={serializeAgreementVersionSearchParams(
-              `${pathname}/new-configuration`,
-              searchParams,
-            )}
-          >
-            <Plus />
-            New configuration
-          </Link>
-        </Button>
+        {collection.allowedActions[CollectionPermission.CREATE_VERSION] && (
+          <Button variant="outline" asChild>
+            <Link
+              href={serializeAgreementVersionSearchParams(
+                `${pathname}/new-configuration`,
+                searchParams,
+              )}
+            >
+              <Plus />
+              New configuration
+            </Link>
+          </Button>
+        )}
         {permissions && (
           <CollectionPermissionsDialog
             orgName={orgName}

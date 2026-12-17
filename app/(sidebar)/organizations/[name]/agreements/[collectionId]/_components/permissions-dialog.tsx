@@ -7,9 +7,11 @@ import {
   Activity,
   ChevronDown,
   Eye,
+  ExternalLink,
   History,
   Pencil,
   Play,
+  Plus,
   PowerOff,
   ShieldCheck,
   Trash2,
@@ -78,6 +80,16 @@ const permissionCatalog: Record<
     label: "View evolutive points",
     description: "Show the evolutive points in the agreement charts.",
     icon: <Activity />,
+  },
+  [CollectionPermission.OPEN_GRAFANA]: {
+    label: "Open in Grafana",
+    description: "Open the Grafana dashboard of a configuration.",
+    icon: <ExternalLink />,
+  },
+  [CollectionPermission.CREATE_VERSION]: {
+    label: "Create configuration",
+    description: "Create a new configuration of the agreement.",
+    icon: <Plus />,
   },
   [CollectionPermission.TERMINATE_VERSION]: {
     label: "Terminate configuration",

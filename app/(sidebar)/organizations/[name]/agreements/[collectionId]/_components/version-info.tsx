@@ -200,22 +200,27 @@ export function AgreementVersionInfo({
                 <ResponsiveLabel label="Track period" shortLabel="Track" />
               </Button>
             )}
-            {grafanaUrl && (
-              <Button
-                variant="outline"
-                title="Open in Grafana"
-                aria-label="Open in Grafana"
-                asChild
-              >
-                <a href={grafanaUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink />
-                  <ResponsiveLabel
-                    label="Open in Grafana"
-                    shortLabel="Grafana"
-                  />
-                </a>
-              </Button>
-            )}
+            {allowedActions[CollectionPermission.OPEN_GRAFANA] &&
+              grafanaUrl && (
+                <Button
+                  variant="outline"
+                  title="Open in Grafana"
+                  aria-label="Open in Grafana"
+                  asChild
+                >
+                  <a
+                    href={grafanaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink />
+                    <ResponsiveLabel
+                      label="Open in Grafana"
+                      shortLabel="Grafana"
+                    />
+                  </a>
+                </Button>
+              )}
             {canToggleTracking(collection, version) &&
               (!isTracking ? (
                 <Button

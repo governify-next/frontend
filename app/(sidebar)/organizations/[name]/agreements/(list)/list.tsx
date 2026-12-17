@@ -194,22 +194,26 @@ export function AgreementsList({
                       <Play />
                     </Button>
                   ))}
-                <Button
-                  variant="primaryLight"
-                  size="icon-sm"
-                  title="New configuration"
-                  aria-label={`New configuration of agreement ${title}`}
-                  asChild
-                >
-                  <Link
-                    href={serializeNewVersionSearchParams(
-                      `/organizations/${orgName}/agreements/${collection._id}/new-configuration`,
-                      { origin: "list" },
-                    )}
+                {collection.allowedActions[
+                  CollectionPermission.CREATE_VERSION
+                ] && (
+                  <Button
+                    variant="primaryLight"
+                    size="icon-sm"
+                    title="New configuration"
+                    aria-label={`New configuration of agreement ${title}`}
+                    asChild
                   >
-                    <Plus />
-                  </Link>
-                </Button>
+                    <Link
+                      href={serializeNewVersionSearchParams(
+                        `/organizations/${orgName}/agreements/${collection._id}/new-configuration`,
+                        { origin: "list" },
+                      )}
+                    >
+                      <Plus />
+                    </Link>
+                  </Button>
+                )}
               </ItemActions>
             </Item>
           );

@@ -4,6 +4,7 @@ import {
   getAgreementTemplates,
 } from "@/data/agreements/fetch";
 import { getOrganization } from "@/data/organizations/fetch";
+import { CollectionPermission } from "@/types/agreement";
 import { ErrorPage } from "@/components/errors";
 import { PageContent } from "@/components/page/page-content";
 import {
@@ -42,6 +43,21 @@ export default async function NewAgreementVersionPage({
       <ErrorPage
         result={collectionResult}
         message="Something went wrong while loading the agreement."
+      />
+    );
+  }
+
+  if (
+    !collectionResult.data.allowedActions[CollectionPermission.CREATE_VERSION]
+  ) {
+    return (
+      <ErrorPage
+        result={{
+          ok: false,
+          error: "Insufficient permissions",
+          status: 403,
+        }}
+        message="You do not have permission to do that action."
       />
     );
   }
