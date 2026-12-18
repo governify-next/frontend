@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 import { PageTitle } from "@/components/typography/page-title";
+import { PageDescription } from "@/components/typography/page-description";
 
 export function PageContent({
   title,
@@ -22,7 +23,7 @@ export function PageContent({
         <div className="flex min-w-0 flex-col gap-1">
           <PageTitle>{title}</PageTitle>
           {description && (
-            <p className="text-description text-muted-foreground">{description}</p>
+            <PageDescription>{description}</PageDescription>
           )}
         </div>
         {actions && (
