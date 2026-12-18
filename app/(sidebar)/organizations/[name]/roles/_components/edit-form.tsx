@@ -6,13 +6,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 
 export function EditRoleDialog({
@@ -45,7 +45,7 @@ export function EditRoleDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Edit role</DialogTitle>
           <DialogDescription>
@@ -61,7 +61,7 @@ export function EditRoleDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
+            <FormFields>
               <form.AppField name="name">
                 {(field) => (
                   <field.TextField
@@ -84,7 +84,7 @@ export function EditRoleDialog({
               <form.AppField name="color">
                 {(field) => <field.ColorField label="Color" />}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -96,7 +96,7 @@ export function EditRoleDialog({
             <form.SubmitButton label="Save changes" formId="edit-role-form" />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

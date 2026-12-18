@@ -9,11 +9,13 @@ import {
 } from "@tanstack/react-table";
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemMedia,
 } from "@/components/ui/item";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils/cn";
 import { DataTablePagination } from "@/components/data-table/data-table-pagination";
@@ -116,6 +118,29 @@ export function ItemListDescription({
 }: React.ComponentProps<typeof ItemDescription>) {
   return (
     <ItemDescription className={cn("break-words", className)} {...props} />
+  );
+}
+
+export function ItemListActions({
+  className,
+  ...props
+}: React.ComponentProps<typeof ItemActions>) {
+  return <ItemActions className={cn("gap-1", className)} {...props} />;
+}
+
+export function ItemListActionsSeparator({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof Separator>, "orientation">) {
+  return (
+    <Separator
+      orientation="vertical"
+      className={cn(
+        "mx-2 data-vertical:h-5 data-vertical:self-center",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 

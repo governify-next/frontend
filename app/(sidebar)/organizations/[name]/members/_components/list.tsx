@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import {
   Item,
-  ItemActions,
   ItemContent,
   ItemDescription,
   ItemMedia,
@@ -15,14 +14,17 @@ import {
 import { UserAvatar } from "@/components/avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { ItemList } from "@/components/item/item-list";
+import {
+  ItemList,
+  ItemListActions,
+  ItemListActionsSeparator,
+} from "@/components/item/item-list";
 import { IMembership, IOrganization, IRole } from "@/types/organization";
 import { pluralize } from "@/lib/utils/formatter";
 import {
@@ -165,14 +167,11 @@ export function MembersList({
                   @{username} · {member.userId.email}
                 </ItemDescription>
               </ItemContent>
-              <ItemActions className="gap-1">
+              <ItemListActions>
                 <div className="flex items-center gap-2">
                   <MemberRolesBadges roles={member.roles} />
                 </div>
-                <Separator
-                  orientation="vertical"
-                  className="mx-2 data-vertical:h-5 data-vertical:self-center"
-                />
+                <ItemListActionsSeparator />
                 <MemberRolesPicker
                   member={member}
                   roles={organization.roles}
@@ -191,7 +190,7 @@ export function MembersList({
                 >
                   <Trash2 />
                 </Button>
-              </ItemActions>
+              </ItemListActions>
             </Item>
           );
         }}

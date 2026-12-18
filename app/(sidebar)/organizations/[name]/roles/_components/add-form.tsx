@@ -7,13 +7,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 import { randomColor } from "@/lib/utils/color";
 
@@ -28,7 +28,7 @@ export function AddRoleDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Create a new role</DialogTitle>
           <DialogDescription>
@@ -43,7 +43,7 @@ export function AddRoleDialog({
             }
           }}
         />
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }
@@ -76,7 +76,7 @@ function AddRoleForm({
             form.handleSubmit();
           }}
         >
-          <FieldGroup className="gap-5">
+          <FormFields>
             <form.AppField name="name">
               {(field) => (
                 <field.TextField
@@ -99,7 +99,7 @@ function AddRoleForm({
             <form.AppField name="color">
               {(field) => <field.ColorField label="Color" />}
             </form.AppField>
-          </FieldGroup>
+          </FormFields>
         </form>
       </DialogBody>
 

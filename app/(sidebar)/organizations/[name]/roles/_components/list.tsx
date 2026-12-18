@@ -4,20 +4,20 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Pencil, Trash2, Users } from "lucide-react";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from "@/components/ui/item";
+import { ItemTitle } from "@/components/ui/item";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { ItemList } from "@/components/item/item-list";
+import { ItemAccent } from "@/components/item/item-accent";
+import { ItemCount } from "@/components/item/item-count";
+import {
+  ItemList,
+  ItemListActions,
+  ItemListActionsSeparator,
+  ItemListContent,
+  ItemListDescription,
+} from "@/components/item/item-list";
 import { IRole, IRolePayload } from "@/types/organization";
-import { formatCompactNumber, pluralize } from "@/lib/utils/formatter";
 import {
   deleteOrganizationRole,
   updateOrganizationRole,
@@ -74,35 +74,26 @@ export function RolesList({
           const isAdmin = role.name === "admin";
 
           return (
-            <Item variant="outline" className="relative overflow-hidden pl-5">
-              <span
-                aria-hidden
-                className="absolute inset-y-0 left-0 w-1"
-                style={{ backgroundColor: role.color }}
-              />
-              <ItemContent className="min-w-0">
+            <ItemAccent color={role.color}>
+              <ItemListContent>
                 <ItemTitle>
                   {role.name}
                   {isAdmin && <Badge variant="outline">Default</Badge>}
                 </ItemTitle>
                 {role.description && (
-                  <ItemDescription className="break-words">
+                  <ItemListDescription>
                     {role.description}
-                  </ItemDescription>
+                  </ItemListDescription>
                 )}
-              </ItemContent>
-              <ItemActions className="gap-1">
-                <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
-                  <Users className="size-3.5 text-sky" />
-                  <span aria-hidden>{formatCompactNumber(role.members)}</span>
-                  <span className="sr-only">
-                    {pluralize(role.members, "member")}
-                  </span>
-                </span>
-                <Separator
-                  orientation="vertical"
-                  className="mx-2 data-vertical:h-5 data-vertical:self-center"
+              </ItemListContent>
+              <ItemListActions>
+                <ItemCount
+                  icon={Users}
+                  tone="sky"
+                  count={role.members}
+                  label="member"
                 />
+                <ItemListActionsSeparator />
                 <Button
                   variant="warning"
                   size="icon-sm"
@@ -123,8 +114,8 @@ export function RolesList({
                 >
                   <Trash2 />
                 </Button>
-              </ItemActions>
-            </Item>
+              </ItemListActions>
+            </ItemAccent>
           );
         }}
       />
