@@ -5,7 +5,13 @@ import { usePathname } from "next/navigation";
 import { useQueryStates } from "nuqs";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PageTitle } from "@/components/typography/page-title";
+import {
+  PageActions,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import {
   IAgreementCollection,
   ICollectionPermissions,
@@ -32,14 +38,12 @@ export function AgreementCollectionDetails({
   const [searchParams] = useQueryStates(agreementVersionSearchParams);
 
   return (
-    <div className="flex items-start justify-between gap-4">
-      <div className="flex flex-col gap-2">
+    <PageContentHeader>
+      <PageHeading>
         <PageTitle>{collection.displayName || collection.name}</PageTitle>
-        <span className="text-description text-muted-foreground">
-          {collection.description}
-        </span>
-      </div>
-      <div className="flex flex-wrap justify-end gap-2">
+        <PageDescription>{collection.description}</PageDescription>
+      </PageHeading>
+      <PageActions>
         <Button variant="outline" asChild>
           <Link
             href={serializeAgreementVersionSearchParams(
@@ -59,7 +63,7 @@ export function AgreementCollectionDetails({
             permissions={permissions}
           />
         )}
-      </div>
-    </div>
+      </PageActions>
+    </PageContentHeader>
   );
 }

@@ -7,7 +7,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { PageTitle } from "@/components/typography/page-title";
+import { PageTitle } from "@/components/page/page-content";
 import { useAppForm } from "@/components/form";
 import { loginFormSchema } from "@/schemas/auth";
 import { useRouter } from "next/navigation";

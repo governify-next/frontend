@@ -3,7 +3,7 @@ import { Result } from "@/lib/utils/fetcher";
 import { Frown, House, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { PageTitle } from "@/components/typography/page-title";
+import { PageTitle } from "@/components/page/page-content";
 import { useRouter } from "next/navigation";
 
 export function ErrorPage<T>({
