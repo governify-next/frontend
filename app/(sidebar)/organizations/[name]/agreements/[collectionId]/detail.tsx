@@ -13,6 +13,7 @@ import { IRole } from "@/types/organization";
 import { Result } from "@/lib/utils/fetcher";
 import { getValidityEnd } from "@/lib/utils/validity";
 import { IComplianceData, IComplianceState } from "@/types/compliance";
+import { PageContent, PageContentBody } from "@/components/page/page-content";
 import { AgreementHeader } from "./_components/agreement-header";
 import { AgreementCollectionDetails } from "./_components/collection-info";
 import { AgreementVersionInfo } from "./_components/version-info";
@@ -74,7 +75,7 @@ export function AgreementDetail({
       : undefined;
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <>
       <AgreementHeader
         orgName={orgName}
         range={range}
@@ -90,7 +91,7 @@ export function AgreementDetail({
         onZoomOut={onZoomOut}
       />
 
-      <div className="flex flex-col gap-4 md:px-3">
+      <PageContent>
         <AgreementCollectionDetails
           orgName={orgName}
           collection={collection}
@@ -98,21 +99,23 @@ export function AgreementDetail({
           permissions={permissions}
         />
 
-        <AgreementVersionInfo
-          collection={collection}
-          version={version}
-          orgName={orgName}
-          calculationState={calculationState}
-          signatures={signatures}
-          range={range}
-          compliance={compliance}
-          getState={getState}
-          startTransition={startTransition}
-          onZoom={onZoom}
-          grafanaUrl={grafanaUrl}
-          showIdentifiers={showIdentifiers}
-        />
-      </div>
-    </div>
+        <PageContentBody>
+          <AgreementVersionInfo
+            collection={collection}
+            version={version}
+            orgName={orgName}
+            calculationState={calculationState}
+            signatures={signatures}
+            range={range}
+            compliance={compliance}
+            getState={getState}
+            startTransition={startTransition}
+            onZoom={onZoom}
+            grafanaUrl={grafanaUrl}
+            showIdentifiers={showIdentifiers}
+          />
+        </PageContentBody>
+      </PageContent>
+    </>
   );
 }

@@ -9,7 +9,7 @@ export function PageContent({
     <div
       data-slot="page-content"
       className={cn(
-        "mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6",
+        "mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 [[data-slot=page-toolbar]~&]:max-w-none",
         className,
       )}
       {...props}

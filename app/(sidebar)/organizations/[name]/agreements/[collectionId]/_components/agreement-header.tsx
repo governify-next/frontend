@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { PageToolbar } from "@/components/page/page-toolbar";
 import { TimeRangePicker } from "./time-range-picker";
 import {
   agreementVersionSearchParams,
@@ -62,7 +63,7 @@ export function AgreementHeader({
   }, [refresh, isNavigating, router, startTransition]);
 
   return (
-    <div className="-mx-4 flex flex-col gap-2 bg-background px-4 pt-2 pb-4 sticky top-0 z-10 lg:-mx-6 lg:px-6 @3xl/main:flex-row @3xl/main:flex-wrap @3xl/main:items-center">
+    <PageToolbar>
       <div className="flex gap-2">
         <Button variant="outline" asChild>
           <Link href={`/organizations/${orgName}/agreements`}>
@@ -149,6 +150,6 @@ export function AgreementHeader({
           </DropdownMenu>
         </ButtonGroup>
       </div>
-    </div>
+    </PageToolbar>
   );
 }
