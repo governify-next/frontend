@@ -1,7 +1,7 @@
 import { searchOrganizations } from "@/data/organizations/fetch";
 import { OrganizationsList } from "./_components/list";
 import { ErrorPage } from "@/components/errors";
-import { OrganizationFilters } from "./_components/filters";
+import { SearchFilter } from "@/components/filter/search";
 import { IOrganizationSearchFilters } from "@/types/organization";
 import { SearchParams } from "nuqs/server";
 import { loadOrganizationSearchParamas } from "./search-params";
@@ -28,7 +28,7 @@ export default async function OrganizationsPage({
 
   return (
     <>
-      <OrganizationFilters />
+      <SearchFilter placeholder="Search organizations" maxLength={200} />
       <OrganizationsList
         organizations={result.data}
         pagination={result.pagination!}

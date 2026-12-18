@@ -1,10 +1,10 @@
 import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SearchFilterSkeleton } from "@/components/filter/search";
 
 export default function UsersLoading() {
   return (
     <>
-      <Skeleton className="h-9 w-full lg:max-w-sm" />
+      <SearchFilterSkeleton />
       <DataTableSkeleton columns={6} />
     </>
   );

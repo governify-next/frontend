@@ -14,11 +14,7 @@ export function UsersFilters() {
 
   return (
     <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-      <SearchFilter
-        placeholder="Search users"
-        maxLength={100}
-        className="lg:max-w-sm"
-      />
+      <SearchFilter placeholder="Search users" maxLength={100} />
 
       <div className="flex flex-wrap items-center gap-2">
         <FilterDropdown

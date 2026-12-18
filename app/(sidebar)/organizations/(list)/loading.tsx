@@ -1,10 +1,10 @@
 import { ItemListSkeleton } from "@/components/item/item-list-skeleton";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SearchFilterSkeleton } from "@/components/filter/search";
 
 export default function OrganizationsLoading() {
   return (
     <>
-      <Skeleton className="h-9 w-full sm:max-w-sm" />
+      <SearchFilterSkeleton />
       <ItemListSkeleton />
     </>
   );

@@ -2,22 +2,20 @@
 
 import { Search } from "lucide-react";
 import { debounce, parseAsString, useQueryStates } from "nuqs";
-import { cn } from "@/lib/utils/cn";
 import { paginationSearchParams } from "@/lib/search/pagination";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "../ui/input-group";
+} from "@/components/ui/input-group";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function SearchFilter({
   placeholder,
   maxLength,
-  className,
 }: {
   placeholder: string;
   maxLength: number;
-  className?: string;
 }) {
   const [{ q }, setParams] = useQueryStates(
     { q: parseAsString.withDefault(""), page: paginationSearchParams.page },
@@ -25,7 +23,7 @@ export function SearchFilter({
   );
 
   return (
-    <InputGroup className={cn("min-w-0", className)}>
+    <InputGroup className="sm:max-w-sm">
       <InputGroupAddon>
         <Search />
       </InputGroupAddon>
@@ -43,5 +41,14 @@ export function SearchFilter({
         }
       />
     </InputGroup>
+  );
+}
+
+export function SearchFilterSkeleton() {
+  return (
+    <Skeleton
+      data-slot="search-filter-skeleton"
+      className="h-9 w-full sm:max-w-sm"
+    />
   );
 }
