@@ -4,21 +4,28 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Hash, Pencil, Type } from "lucide-react";
-import { cn } from "@/lib/utils/cn";
 import { useAppForm } from "@/components/form";
 import { IOrganization, IOrganizationPayload } from "@/types/organization";
 import { organizationFormSchema } from "@/schemas/organization";
 import { updateOrganization } from "@/data/organizations/actions";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { FieldGroup } from "@/components/ui/field";
+  FormCard,
+  FormCardAction,
+  FormCardContent,
+  FormCardDescription,
+  FormCardHeader,
+  FormCardHeading,
+  FormCardTitle,
+} from "@/components/form/form-card";
+import { FormFields, FormRow } from "@/components/form/form-fields";
+import {
+  Property,
+  PropertyEmpty,
+  PropertyLabel,
+  PropertyList,
+  PropertyValue,
+} from "@/components/property/property-list";
 import { OrganizationAvatar } from "@/components/avatar/organization-avatar";
 
 function DetailsHeader({
@@ -29,56 +36,19 @@ function DetailsHeader({
   children: React.ReactNode;
 }) {
   return (
-    <CardHeader className="flex flex-wrap items-center gap-4">
+    <FormCardHeader>
       <OrganizationAvatar
         label={organization.displayName || organization.name}
-        className="size-12"
-        fallbackClassName="text-base font-medium"
+        size="xl"
       />
-      <div className="flex min-w-48 flex-1 flex-col gap-1">
-        <CardTitle>Organization details</CardTitle>
-        <CardDescription>
+      <FormCardHeading>
+        <FormCardTitle>Organization details</FormCardTitle>
+        <FormCardDescription>
           Update the organization&apos;s public information.
-        </CardDescription>
-      </div>
-      <CardAction className="ml-auto flex gap-2 self-center">
-        {children}
-      </CardAction>
-    </CardHeader>
-  );
-}
-
-function DetailItem({
-  label,
-  icon,
-  multiline,
-  children,
-}: {
-  label: string;
-  icon?: React.ReactNode;
-  multiline?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-3",
-        multiline && "@2xl/main:col-span-2",
-      )}
-    >
-      <dt className="text-sm leading-snug font-medium">{label}</dt>
-      <dd
-        className={cn(
-          "flex gap-2 rounded-md border bg-muted/40 px-2.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
-          multiline
-            ? "max-h-32 min-h-16 items-start overflow-y-auto py-2"
-            : "min-h-9 items-center py-1.5",
-        )}
-      >
-        {icon}
-        <span className="min-w-0 break-words">{children}</span>
-      </dd>
-    </div>
+        </FormCardDescription>
+      </FormCardHeading>
+      <FormCardAction>{children}</FormCardAction>
+    </FormCardHeader>
   );
 }
 
@@ -113,7 +83,7 @@ export function OrganizationDetails({
   };
 
   return (
-    <Card>
+    <FormCard>
       {editing ? (
         <EditOrganizationForm
           organization={organization}
@@ -129,24 +99,33 @@ export function OrganizationDetails({
               Edit details
             </Button>
           </DetailsHeader>
-          <CardContent>
-            <dl className="grid gap-5 @2xl/main:grid-cols-2">
-              <DetailItem label="Name" icon={<Hash />}>
-                {organization.name}
-              </DetailItem>
-              <DetailItem label="Display name" icon={<Type />}>
-                {organization.displayName || (
-                  <span className="text-muted-foreground italic">Not set</span>
-                )}
-              </DetailItem>
-              <DetailItem label="Description" multiline>
-                {organization.description}
-              </DetailItem>
-            </dl>
-          </CardContent>
+          <FormCardContent>
+            <PropertyList>
+              <Property>
+                <PropertyLabel>Name</PropertyLabel>
+                <PropertyValue icon={<Hash />}>
+                  {organization.name}
+                </PropertyValue>
+              </Property>
+              <Property>
+                <PropertyLabel>Display name</PropertyLabel>
+                <PropertyValue icon={<Type />}>
+                  {organization.displayName || (
+                    <PropertyEmpty>Not set</PropertyEmpty>
+                  )}
+                </PropertyValue>
+              </Property>
+              <Property>
+                <PropertyLabel>Description</PropertyLabel>
+                <PropertyValue multiline>
+                  {organization.description}
+                </PropertyValue>
+              </Property>
+            </PropertyList>
+          </FormCardContent>
         </>
       )}
-    </Card>
+    </FormCard>
   );
 }
 
@@ -193,7 +172,7 @@ function EditOrganizationForm({
           />
         </form.AppForm>
       </DetailsHeader>
-      <CardContent>
+      <FormCardContent>
         <form
           id="edit-organization-form"
           onSubmit={(e) => {
@@ -201,8 +180,8 @@ function EditOrganizationForm({
             form.handleSubmit();
           }}
         >
-          <FieldGroup className="gap-5">
-            <div className="grid gap-5 @2xl/main:grid-cols-2">
+          <FormFields>
+            <FormRow>
               <form.AppField name="name">
                 {(field) => (
                   <field.TextField
@@ -222,7 +201,7 @@ function EditOrganizationForm({
                   />
                 )}
               </form.AppField>
-            </div>
+            </FormRow>
             <form.AppField name="description">
               {(field) => (
                 <field.TextareaField
@@ -231,9 +210,9 @@ function EditOrganizationForm({
                 />
               )}
             </form.AppField>
-          </FieldGroup>
+          </FormFields>
         </form>
-      </CardContent>
+      </FormCardContent>
     </>
   );
 }

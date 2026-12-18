@@ -3,12 +3,12 @@ import { cn } from "@/lib/utils/cn";
 
 export function OrganizationAvatar({
   label,
+  size = "default",
   className,
-  fallbackClassName,
 }: {
   label: string;
+  size?: "default" | "xl";
   className?: string;
-  fallbackClassName?: string;
 }) {
   const initials = label
     .trim()
@@ -19,8 +19,16 @@ export function OrganizationAvatar({
     .toUpperCase();
 
   return (
-    <Avatar className={cn("rounded-lg after:rounded-lg", className)}>
-      <AvatarFallback className={cn("rounded-lg", fallbackClassName)}>
+    <Avatar
+      className={cn(
+        "rounded-lg after:rounded-lg",
+        size === "xl" && "size-12",
+        className,
+      )}
+    >
+      <AvatarFallback
+        className={cn("rounded-lg", size === "xl" && "text-base font-medium")}
+      >
         {initials}
       </AvatarFallback>
     </Avatar>

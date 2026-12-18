@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  FormCard,
+  FormCardContent,
+  FormCardDescription,
+  FormCardHeader,
+  FormCardHeading,
+  FormCardTitle,
+} from "@/components/form/form-card";
 import {
   Item,
   ItemActions,
@@ -42,14 +43,16 @@ export function DangerZone({ orgName }: { orgName: string }) {
 
   return (
     <>
-      <Card className="border-destructive/50">
-        <CardHeader>
-          <CardTitle className="text-destructive">Danger zone</CardTitle>
-          <CardDescription>
-            Irreversible and destructive actions.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <FormCard variant="destructive">
+        <FormCardHeader>
+          <FormCardHeading>
+            <FormCardTitle>Danger zone</FormCardTitle>
+            <FormCardDescription>
+              Irreversible and destructive actions.
+            </FormCardDescription>
+          </FormCardHeading>
+        </FormCardHeader>
+        <FormCardContent>
           <ItemGroup>
             <Item variant="outline">
               <ItemContent>
@@ -69,8 +72,8 @@ export function DangerZone({ orgName }: { orgName: string }) {
               </ItemActions>
             </Item>
           </ItemGroup>
-        </CardContent>
-      </Card>
+        </FormCardContent>
+      </FormCard>
 
       <ConfirmDialog
         open={confirmOpen}

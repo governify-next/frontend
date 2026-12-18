@@ -1,4 +1,5 @@
 import { ErrorPage } from "@/components/errors";
+import { FormCardGroup } from "@/components/form/form-card";
 import {
   getOrganization,
   getOrganizationInviteToken,
@@ -59,10 +60,10 @@ export default async function OrganizationSettingsPage({
   const token = tokenResult.ok ? tokenResult.data : null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <FormCardGroup>
       <OrganizationDetails organization={organization} />
       <InviteZone organization={organization} token={token} />
       <DangerZone orgName={organization.name} />
-    </div>
+    </FormCardGroup>
   );
 }
