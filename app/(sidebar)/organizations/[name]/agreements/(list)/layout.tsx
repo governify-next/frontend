@@ -1,4 +1,12 @@
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageActions,
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import { AgreementsAdminActions } from "./_components/admin-actions";
 
 export default async function OrganizationAgreementsLayout({
@@ -11,12 +19,19 @@ export default async function OrganizationAgreementsLayout({
   const { name } = await params;
 
   return (
-    <PageContent
-      title="Agreements"
-      description="Browse organization agreements and dive into its versions."
-      actions={<AgreementsAdminActions orgName={decodeURIComponent(name)} />}
-    >
-      {children}
+    <PageContent>
+      <PageContentHeader>
+        <PageHeading>
+          <PageTitle>Agreements</PageTitle>
+          <PageDescription>
+            Browse organization agreements and dive into its versions.
+          </PageDescription>
+        </PageHeading>
+        <PageActions>
+          <AgreementsAdminActions orgName={decodeURIComponent(name)} />
+        </PageActions>
+      </PageContentHeader>
+      <PageContentBody>{children}</PageContentBody>
     </PageContent>
   );
 }

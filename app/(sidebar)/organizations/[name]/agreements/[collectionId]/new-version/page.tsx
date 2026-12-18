@@ -5,7 +5,15 @@ import {
 } from "@/data/agreements/fetch";
 import { getOrganization } from "@/data/organizations/fetch";
 import { ErrorPage } from "@/components/errors";
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageActions,
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import {
   loadAgreementVersionSearchParams,
   serializeAgreementVersionSearchParams,
@@ -65,28 +73,38 @@ export default async function NewAgreementVersionPage({
   );
 
   return (
-    <PageContent
-      title="Create a new version"
-      description="Follow the steps below to set up a new version of this agreement."
-      className="flex-1"
-      actions={
-        <BackToAgreementButton
-          href={
-            origin === "list" ? `/organizations/${name}/agreements` : backHref
+    <PageContent>
+      <PageContentHeader>
+        <PageHeading>
+          <PageTitle>Create a new version</PageTitle>
+          <PageDescription>
+            Follow the steps below to set up a new version of this agreement.
+          </PageDescription>
+        </PageHeading>
+        <PageActions>
+          <BackToAgreementButton
+            href={
+              origin === "list" ? `/organizations/${name}/agreements` : backHref
+            }
+            label={
+              origin === "list" ? "Back to agreements" : "Back to agreement"
+            }
+          />
+        </PageActions>
+      </PageContentHeader>
+      <PageContentBody>
+        <NewVersionForm
+          orgName={orgName}
+          scopeId={collection.scopeId}
+          collectionId={collection._id}
+          backHref={backHref}
+          templates={templatesResult.data}
+          orgId={organizationResult.ok ? organizationResult.data._id : null}
+          currentTemplateId={
+            activeVersion?.contract.agreementTemplateId ?? null
           }
-          label={origin === "list" ? "Back to agreements" : "Back to agreement"}
         />
-      }
-    >
-      <NewVersionForm
-        orgName={orgName}
-        scopeId={collection.scopeId}
-        collectionId={collection._id}
-        backHref={backHref}
-        templates={templatesResult.data}
-        orgId={organizationResult.ok ? organizationResult.data._id : null}
-        currentTemplateId={activeVersion?.contract.agreementTemplateId ?? null}
-      />
+      </PageContentBody>
     </PageContent>
   );
 }

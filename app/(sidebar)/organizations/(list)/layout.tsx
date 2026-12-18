@@ -1,9 +1,14 @@
-import { Suspense } from "react";
 import { Page, PageHeader, PageMain } from "@/components/page/page";
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageActions,
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
-import { Plus } from "lucide-react";
-import { ButtonSkeleton } from "@/components/button-skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SystemRole } from "@/types/user";
 import { OrganizationsAdminActions } from "./_components/admin-actions";
@@ -28,23 +33,19 @@ export default function OrganizationsListLayout({
         <PageBreadcrumb items={[{ type: "page", label: "Organizations" }]} />
       </PageHeader>
       <PageMain>
-        <PageContent
-          title="Organizations"
-          description="Browse organizations and choose one to see its details."
-          actions={
-            <Suspense
-              fallback={
-                <ButtonSkeleton>
-                  <Plus />
-                  New organization
-                </ButtonSkeleton>
-              }
-            >
+        <PageContent>
+          <PageContentHeader>
+            <PageHeading>
+              <PageTitle>Organizations</PageTitle>
+              <PageDescription>
+                Browse organizations and choose one to see its details.
+              </PageDescription>
+            </PageHeading>
+            <PageActions>
               <OrganizationsActions />
-            </Suspense>
-          }
-        >
-          {children}
+            </PageActions>
+          </PageContentHeader>
+          <PageContentBody>{children}</PageContentBody>
         </PageContent>
       </PageMain>
     </Page>

@@ -1,4 +1,11 @@
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 
 export default function OrganizationSettingsLayout({
   children,
@@ -6,11 +13,16 @@ export default function OrganizationSettingsLayout({
   children: React.ReactNode;
 }) {
   return (
-    <PageContent
-      title="Settings"
-      description="Update the organization details, manage invitations or delete it."
-    >
-      {children}
+    <PageContent>
+      <PageContentHeader>
+        <PageHeading>
+          <PageTitle>Settings</PageTitle>
+          <PageDescription>
+            Update the organization details, manage invitations or delete it.
+          </PageDescription>
+        </PageHeading>
+      </PageContentHeader>
+      <PageContentBody>{children}</PageContentBody>
     </PageContent>
   );
 }

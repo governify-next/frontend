@@ -1,9 +1,14 @@
-import { Suspense } from "react";
 import { Page, PageHeader, PageMain } from "@/components/page/page";
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageActions,
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
-import { Plus } from "lucide-react";
-import { ButtonSkeleton } from "@/components/button-skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { UsersAdminActions } from "./_components/admin-actions";
 
@@ -25,23 +30,20 @@ export default function UsersLayout({
         <PageBreadcrumb items={[{ type: "page", label: "Users" }]} />
       </PageHeader>
       <PageMain>
-        <PageContent
-          title="Users"
-          description="Manage who has access to the platform, adjusting their details, roles and status."
-          actions={
-            <Suspense
-              fallback={
-                <ButtonSkeleton>
-                  <Plus />
-                  New user
-                </ButtonSkeleton>
-              }
-            >
+        <PageContent>
+          <PageContentHeader>
+            <PageHeading>
+              <PageTitle>Users</PageTitle>
+              <PageDescription>
+                Manage who has access to the platform, adjusting their details,
+                roles and status.
+              </PageDescription>
+            </PageHeading>
+            <PageActions>
               <UsersActions />
-            </Suspense>
-          }
-        >
-          {children}
+            </PageActions>
+          </PageContentHeader>
+          <PageContentBody>{children}</PageContentBody>
         </PageContent>
       </PageMain>
     </Page>

@@ -1,4 +1,11 @@
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 
 export default function OrganizationScopesLayout({
   children,
@@ -6,11 +13,16 @@ export default function OrganizationScopesLayout({
   children: React.ReactNode;
 }) {
   return (
-    <PageContent
-      title="Scopes"
-      description="Browse and organize the folder structure of the organization."
-    >
-      {children}
+    <PageContent>
+      <PageContentHeader>
+        <PageHeading>
+          <PageTitle>Scopes</PageTitle>
+          <PageDescription>
+            Browse and organize the folder structure of the organization.
+          </PageDescription>
+        </PageHeading>
+      </PageContentHeader>
+      <PageContentBody>{children}</PageContentBody>
     </PageContent>
   );
 }

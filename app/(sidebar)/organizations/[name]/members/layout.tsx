@@ -1,4 +1,12 @@
-import { PageContent } from "@/components/page/page-content";
+import {
+  PageActions,
+  PageContent,
+  PageContentBody,
+  PageContentHeader,
+  PageDescription,
+  PageHeading,
+  PageTitle,
+} from "@/components/page/page-content";
 import { MembersAdminActions } from "./_components/admin-actions";
 
 export default async function OrganizationMembersLayout({
@@ -11,12 +19,19 @@ export default async function OrganizationMembersLayout({
   const { name } = await params;
 
   return (
-    <PageContent
-      title="Members"
-      description="Browse the members of the organization and the roles they have."
-      actions={<MembersAdminActions orgName={decodeURIComponent(name)} />}
-    >
-      {children}
+    <PageContent>
+      <PageContentHeader>
+        <PageHeading>
+          <PageTitle>Members</PageTitle>
+          <PageDescription>
+            Browse the members of the organization and the roles they have.
+          </PageDescription>
+        </PageHeading>
+        <PageActions>
+          <MembersAdminActions orgName={decodeURIComponent(name)} />
+        </PageActions>
+      </PageContentHeader>
+      <PageContentBody>{children}</PageContentBody>
     </PageContent>
   );
 }

@@ -1,32 +1,32 @@
+import { Suspense } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export function PageContent({
-  title,
-  description,
-  actions,
   className,
-  children,
-}: {
-  title: string;
-  description?: string;
-  actions?: React.ReactNode;
-  className?: string;
-  children: React.ReactNode;
-}) {
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="page-content"
-      className={cn("mx-auto flex w-full max-w-7xl flex-col gap-6", className)}
-    >
-      <PageContentHeader>
-        <PageHeading>
-          <PageTitle>{title}</PageTitle>
-          {description && <PageDescription>{description}</PageDescription>}
-        </PageHeading>
-        {actions && <PageActions>{actions}</PageActions>}
-      </PageContentHeader>
-      <div className="flex flex-1 flex-col gap-4">{children}</div>
-    </div>
+      className={cn(
+        "mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function PageContentBody({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="page-content-body"
+      className={cn("flex flex-1 flex-col gap-4", className)}
+      {...props}
+    />
   );
 }
 
@@ -84,6 +84,7 @@ export function PageDescription({
 
 export function PageActions({
   className,
+  children,
   ...props
 }: React.ComponentProps<"div">) {
   return (
@@ -91,6 +92,8 @@ export function PageActions({
       data-slot="page-actions"
       className={cn("flex shrink-0 items-center gap-2", className)}
       {...props}
-    />
+    >
+      <Suspense>{children}</Suspense>
+    </div>
   );
 }
