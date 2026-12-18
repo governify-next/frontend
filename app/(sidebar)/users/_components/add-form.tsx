@@ -5,13 +5,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields, FormRow } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 import { assignableRoleOptions } from "@/lib/utils/roles";
 import { userFormSchema } from "@/schemas/user";
@@ -51,7 +51,7 @@ export function CreateUserDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Add new user</DialogTitle>
           <DialogDescription>
@@ -67,8 +67,8 @@ export function CreateUserDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
-              <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
+            <FormFields>
+              <FormRow>
                 <form.AppField name="name">
                   {(field) => <field.TextField label="Name" autoFocus />}
                 </form.AppField>
@@ -76,7 +76,7 @@ export function CreateUserDialog({
                 <form.AppField name="surname">
                   {(field) => <field.TextField label="Surname" />}
                 </form.AppField>
-              </div>
+              </FormRow>
 
               <form.AppField name="username">
                 {(field) => (
@@ -127,7 +127,7 @@ export function CreateUserDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -141,7 +141,7 @@ export function CreateUserDialog({
             <form.SubmitButton label="Create user" formId="create-user-form" />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

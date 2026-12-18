@@ -6,13 +6,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 
 export function CreateOrganizationDialog({
@@ -48,7 +48,7 @@ export function CreateOrganizationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Create a new organization</DialogTitle>
           <DialogDescription>
@@ -64,7 +64,7 @@ export function CreateOrganizationDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
+            <FormFields>
               <form.AppField name="name">
                 {(field) => (
                   <field.TextField
@@ -94,7 +94,7 @@ export function CreateOrganizationDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -111,7 +111,7 @@ export function CreateOrganizationDialog({
             />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

@@ -9,6 +9,15 @@ import {
 } from "@/types/user";
 import { DataTable } from "@/components/data-table/data-table";
 import {
+  DataTableCellContent,
+  DataTableCellDescription,
+  DataTableCellEmpty,
+  DataTableCellIdentity,
+  DataTableCellTitle,
+} from "@/components/data-table/data-table-cell";
+import { DataTableRowActions } from "@/components/data-table/data-table-row-actions";
+import { BadgeDot } from "@/components/badge/badge-dot";
+import {
   EmptyState,
   EmptyStateDescription,
   EmptyStateMedia,
@@ -22,17 +31,12 @@ import {
 } from "@/data/users/actions";
 import { ColumnDef } from "@tanstack/react-table";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
-  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 import { formatEnumLabel, formatReadableDate } from "@/lib/utils/formatter";
 import { formatDistanceToNow } from "date-fns";
 import {
-  Ellipsis,
   Key,
   LogOut,
   Pencil,
@@ -88,20 +92,20 @@ const columns = ({
         const user = row.original;
 
         return (
-          <div className="flex items-center gap-3">
+          <DataTableCellIdentity>
             <UserAvatar name={user.username} />
-            <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-2 font-medium">
+            <DataTableCellContent>
+              <DataTableCellTitle>
                 {user.name} {user.surname}
                 {user._id === currentUser._id && (
                   <Badge variant="outline">You</Badge>
                 )}
-              </span>
-              <span className="text-xs text-muted-foreground">
+              </DataTableCellTitle>
+              <DataTableCellDescription>
                 @{user.username} · {user.email}
-              </span>
-            </div>
-          </div>
+              </DataTableCellDescription>
+            </DataTableCellContent>
+          </DataTableCellIdentity>
         );
       },
     },
@@ -116,7 +120,7 @@ const columns = ({
               : "destructive"
           }
         >
-          <span className="size-1.5 rounded-full bg-current" />
+          <BadgeDot />
           {formatEnumLabel(row.original.status)}
         </Badge>
       ),
@@ -137,7 +141,7 @@ const columns = ({
         const { lastLoginAt } = row.original;
 
         if (!lastLoginAt) {
-          return <span className="text-muted-foreground">Never</span>;
+          return <DataTableCellEmpty>Never</DataTableCellEmpty>;
         }
 
         return (
@@ -163,7 +167,7 @@ const columns = ({
               row.original.createdBy ? (
                 `@${row.original.createdBy.username}`
               ) : (
-                <span className="text-muted-foreground">—</span>
+                <DataTableCellEmpty>—</DataTableCellEmpty>
               ),
           } satisfies ColumnDef<IUserInfo>,
         ]
@@ -176,59 +180,45 @@ const columns = ({
         if (user._id === currentUser._id) return null;
 
         return (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                className="flex size-8 text-muted-foreground data-[state=open]:bg-muted"
-                size="icon"
-              >
-                <Ellipsis />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuItem onSelect={() => onEditUser(user)}>
-                <Pencil />
-                Edit user
+          <DataTableRowActions>
+            <DropdownMenuItem onSelect={() => onEditUser(user)}>
+              <Pencil />
+              Edit user
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onEditUserPassword(user)}>
+              <Key />
+              Change password
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() => onDeleteUserSessionsRequest(user._id)}
+            >
+              <LogOut />
+              Remove sessions
+            </DropdownMenuItem>
+            {user.status === UserStatus.ACTIVE ? (
+              <DropdownMenuItem onSelect={() => onDisableUserRequest(user._id)}>
+                <UserX />
+                Disable user
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => onEditUserPassword(user)}>
-                <Key />
-                Change password
-              </DropdownMenuItem>
+            ) : (
               <DropdownMenuItem
-                onSelect={() => onDeleteUserSessionsRequest(user._id)}
+                onSelect={() =>
+                  onUserChange(user._id, { status: UserStatus.ACTIVE })
+                }
               >
-                <LogOut />
-                Remove sessions
+                <UserCheck />
+                Enable user
               </DropdownMenuItem>
-              {user.status === UserStatus.ACTIVE ? (
-                <DropdownMenuItem
-                  onSelect={() => onDisableUserRequest(user._id)}
-                >
-                  <UserX />
-                  Disable user
-                </DropdownMenuItem>
-              ) : (
-                <DropdownMenuItem
-                  onSelect={() =>
-                    onUserChange(user._id, { status: UserStatus.ACTIVE })
-                  }
-                >
-                  <UserCheck />
-                  Enable user
-                </DropdownMenuItem>
-              )}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                variant="destructive"
-                onSelect={() => onDeleteUserRequest(user._id)}
-              >
-                <Trash2 />
-                Delete user
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            )}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              variant="destructive"
+              onSelect={() => onDeleteUserRequest(user._id)}
+            >
+              <Trash2 />
+              Delete user
+            </DropdownMenuItem>
+          </DataTableRowActions>
         );
       },
     },

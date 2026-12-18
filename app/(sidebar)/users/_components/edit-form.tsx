@@ -5,13 +5,14 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { FormFields, FormRow } from "@/components/form/form-fields";
 import {
   InputGroup,
   InputGroupAddon,
@@ -63,7 +64,7 @@ export function EditUserDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Edit user</DialogTitle>
           <DialogDescription>
@@ -79,8 +80,8 @@ export function EditUserDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
-              <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
+            <FormFields>
+              <FormRow>
                 <form.AppField name="name">
                   {(field) => <field.TextField label="Name" autoFocus />}
                 </form.AppField>
@@ -88,7 +89,7 @@ export function EditUserDialog({
                 <form.AppField name="surname">
                   {(field) => <field.TextField label="Surname" />}
                 </form.AppField>
-              </div>
+              </FormRow>
 
               <Field>
                 <FieldLabel htmlFor="username">Username</FieldLabel>
@@ -134,7 +135,7 @@ export function EditUserDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -146,7 +147,7 @@ export function EditUserDialog({
             <form.SubmitButton label="Save changes" formId="edit-user-form" />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }
