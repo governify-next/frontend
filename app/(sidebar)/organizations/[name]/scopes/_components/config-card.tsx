@@ -18,12 +18,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 
 // Record -> rows for the form defaultValues.
 const configToRows = (config: Record<string, unknown>): ConfigRow[] =>
@@ -60,18 +59,16 @@ export function ScopeConfigCard({
         <>
           <CardContent className="max-h-64 divide-y overflow-y-auto">
             {rows.length === 0 ? (
-              <Empty className="p-6">
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <FileText />
-                  </EmptyMedia>
-                  <EmptyTitle>No configuration yet</EmptyTitle>
-                  <EmptyDescription>
-                    Start adding configurations to this folder using the button
-                    below.
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
+              <EmptyState className="p-6">
+                <EmptyStateMedia>
+                  <FileText />
+                </EmptyStateMedia>
+                <EmptyStateTitle>No configuration yet</EmptyStateTitle>
+                <EmptyStateDescription>
+                  Start adding configurations to this folder using the button
+                  below.
+                </EmptyStateDescription>
+              </EmptyState>
             ) : (
               rows.map(({ key, value }) => (
                 <div

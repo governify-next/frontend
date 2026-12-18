@@ -8,6 +8,12 @@ import {
   IBasicUserInfo,
 } from "@/types/user";
 import { DataTable } from "@/components/data-table/data-table";
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 import { useState } from "react";
 import {
   deleteUser,
@@ -323,19 +329,29 @@ export function UsersTable({
         pagination={pagination}
         itemLabel="users"
         empty={
-          filtered
-            ? {
-                icon: <SearchX />,
-                title: "No users found",
-                description: query
+          filtered ? (
+            <EmptyState>
+              <EmptyStateMedia>
+                <SearchX />
+              </EmptyStateMedia>
+              <EmptyStateTitle>No users found</EmptyStateTitle>
+              <EmptyStateDescription>
+                {query
                   ? `No users match "${query}". Try a different search.`
-                  : "No users match the selected filters. Try adjusting them.",
-              }
-            : {
-                icon: <Users />,
-                title: "No users yet",
-                description: "Users you create will appear here.",
-              }
+                  : "No users match the selected filters. Try adjusting them."}
+              </EmptyStateDescription>
+            </EmptyState>
+          ) : (
+            <EmptyState>
+              <EmptyStateMedia>
+                <Users />
+              </EmptyStateMedia>
+              <EmptyStateTitle>No users yet</EmptyStateTitle>
+              <EmptyStateDescription>
+                Users you create will appear here.
+              </EmptyStateDescription>
+            </EmptyState>
+          )
         }
       />
       <ConfirmDialog

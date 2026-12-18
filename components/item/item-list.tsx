@@ -7,34 +7,33 @@ import {
   PaginationState,
   OnChangeFn,
 } from "@tanstack/react-table";
-import { ItemGroup } from "@/components/ui/item";
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+} from "@/components/ui/item";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils/cn";
 import { DataTablePagination } from "@/components/data-table/data-table-pagination";
 import { Pagination } from "@/types/pagination";
 import { usePaginationParams } from "@/hooks/use-pagination-params";
 
-// Use this component when you need to render a list of items with pagination.
 export function ItemList<T>({
   data,
   renderItem,
-  className,
   pagination,
   itemLabel,
-  empty = { title: "No results" },
-}: {
+  empty,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children"> & {
   data: T[];
   renderItem: (item: T) => React.ReactNode;
-  className?: string;
   pagination?: Pagination;
   itemLabel?: string;
-  empty?: { icon?: React.ReactNode; title: string; description?: string };
+  empty?: React.ReactNode;
 }) {
   const isManualPagination = pagination !== undefined;
   const {
@@ -68,29 +67,72 @@ export function ItemList<T>({
   const rows = table.getRowModel().rows;
 
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div
+      data-slot="item-list"
+      className={cn("flex flex-col gap-4", className)}
+      {...props}
+    >
       <ItemGroup>
         {rows.length ? (
           rows.map((row) => (
             <Fragment key={row.id}>{renderItem(row.original as T)}</Fragment>
           ))
         ) : (
-          <Empty>
-            <EmptyHeader>
-              {empty.icon && (
-                <EmptyMedia variant="icon">{empty.icon}</EmptyMedia>
-              )}
-              <EmptyTitle>{empty.title}</EmptyTitle>
-              {empty.description && (
-                <EmptyDescription>{empty.description}</EmptyDescription>
-              )}
-            </EmptyHeader>
-          </Empty>
+          empty
         )}
       </ItemGroup>
       {table.getRowCount() > 0 && (
         <DataTablePagination table={table} itemLabel={itemLabel} />
       )}
     </div>
+  );
+}
+
+export function ItemListMedia({
+  className,
+  ...props
+}: React.ComponentProps<typeof ItemMedia>) {
+  return (
+    <ItemMedia
+      className={cn(
+        "group-has-data-[slot=item-description]/item:translate-y-0 group-has-data-[slot=item-description]/item:self-center",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function ItemListContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof ItemContent>) {
+  return <ItemContent className={cn("min-w-0", className)} {...props} />;
+}
+
+export function ItemListDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof ItemDescription>) {
+  return (
+    <ItemDescription className={cn("break-words", className)} {...props} />
+  );
+}
+
+export function ItemListSkeleton() {
+  return (
+    <ItemGroup>
+      {Array.from({ length: 5 }).map((_, index) => (
+        <Item key={index} variant="outline">
+          <ItemMedia>
+            <Skeleton className="size-8" />
+          </ItemMedia>
+          <ItemListContent>
+            <Skeleton className="h-4 w-40" />
+            <Skeleton className="h-3 w-64" />
+          </ItemListContent>
+        </Item>
+      ))}
+    </ItemGroup>
   );
 }

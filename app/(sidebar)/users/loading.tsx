@@ -1,4 +1,4 @@
-import { DataTableSkeleton } from "@/components/data-table/data-table-skeleton";
+import { DataTableSkeleton } from "@/components/data-table/data-table";
 import { SearchFilterSkeleton } from "@/components/filter/search";
 
 export default function UsersLoading() {

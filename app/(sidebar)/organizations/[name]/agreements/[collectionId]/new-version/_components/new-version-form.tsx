@@ -22,12 +22,11 @@ import { cn } from "@/lib/utils/cn";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { serializeAgreementVersionSearchParams } from "../../search-params";
 import {
@@ -287,18 +286,16 @@ export function NewVersionForm({
                 </div>
               </div>
             ) : (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant="icon">
-                    <FileText />
-                  </EmptyMedia>
-                  <EmptyTitle>No template selected</EmptyTitle>
-                  <EmptyDescription>
-                    Choose a template to load its data and configure how it is
-                    tracked.
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
+              <EmptyState>
+                <EmptyStateMedia>
+                  <FileText />
+                </EmptyStateMedia>
+                <EmptyStateTitle>No template selected</EmptyStateTitle>
+                <EmptyStateDescription>
+                  Choose a template to load its data and configure how it is
+                  tracked.
+                </EmptyStateDescription>
+              </EmptyState>
             )}
           </FormSection>
 

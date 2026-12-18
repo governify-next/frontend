@@ -7,52 +7,24 @@ import {
   SearchX,
   Shield,
   Users,
-  type LucideIcon,
 } from "lucide-react";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
+import { Item, ItemTitle } from "@/components/ui/item";
 import { OrganizationAvatar } from "@/components/avatar/organization-avatar";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { ItemList } from "@/components/item/item-list";
+  ItemList,
+  ItemListContent,
+  ItemListDescription,
+  ItemListMedia,
+} from "@/components/item/item-list";
+import { ItemStat, ItemStats } from "@/components/item/item-stats";
+import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 import { IOrganization } from "@/types/organization";
 import { Pagination } from "@/types/pagination";
-import { formatCompactNumber, pluralize } from "@/lib/utils/formatter";
-import { cn } from "@/lib/utils/cn";
-
-function OrganizationQuickInfo({
-  icon: Icon,
-  iconClassName,
-  count,
-  label,
-}: {
-  icon: LucideIcon;
-  iconClassName: string;
-  count: number;
-  label: string;
-}) {
-  const description = pluralize(count, label);
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span className="flex w-full items-center justify-center gap-1 py-1.5 @2xl/main:w-16">
-          <Icon className={cn("size-3.5", iconClassName)} />
-          <span aria-hidden>{formatCompactNumber(count)}</span>
-          <span className="sr-only">{description}</span>
-        </span>
-      </TooltipTrigger>
-      <TooltipContent>{description}</TooltipContent>
-    </Tooltip>
-  );
-}
 
 export function OrganizationsList({
   organizations,
@@ -65,66 +37,73 @@ export function OrganizationsList({
 }) {
   return (
     <ItemList
-      className="w-full"
       data={organizations}
       pagination={pagination}
       itemLabel="organizations"
       empty={
-        query
-          ? {
-              icon: <SearchX />,
-              title: "No organizations found",
-              description: `No organizations match "${query}". Try a different search.`,
-            }
-          : {
-              icon: <Building2 />,
-              title: "No organizations yet",
-              description:
-                "Organizations you belong to or can manage will appear here.",
-            }
+        query ? (
+          <EmptyState>
+            <EmptyStateMedia>
+              <SearchX />
+            </EmptyStateMedia>
+            <EmptyStateTitle>No organizations found</EmptyStateTitle>
+            <EmptyStateDescription>
+              No organizations match &quot;{query}&quot;. Try a different
+              search.
+            </EmptyStateDescription>
+          </EmptyState>
+        ) : (
+          <EmptyState>
+            <EmptyStateMedia>
+              <Building2 />
+            </EmptyStateMedia>
+            <EmptyStateTitle>No organizations yet</EmptyStateTitle>
+            <EmptyStateDescription>
+              Organizations you belong to or can manage will appear here.
+            </EmptyStateDescription>
+          </EmptyState>
+        )
       }
       renderItem={(org) => {
         const title = org.displayName || org.name;
         return (
           <Item variant="outline" asChild>
             <Link href={`/organizations/${org.name}`}>
-              <ItemMedia className="group-has-data-[slot=item-description]/item:translate-y-0 group-has-data-[slot=item-description]/item:self-center">
+              <ItemListMedia>
                 <OrganizationAvatar label={title} />
-              </ItemMedia>
-              <ItemContent className="min-w-0">
+              </ItemListMedia>
+              <ItemListContent>
                 <ItemTitle>{title}</ItemTitle>
                 {org.description && (
-                  <ItemDescription className="break-words">
-                    {org.description}
-                  </ItemDescription>
+                  <ItemListDescription>{org.description}</ItemListDescription>
                 )}
-              </ItemContent>
-              <div className="grid w-full grid-cols-4 divide-x rounded-md border text-xs text-muted-foreground tabular-nums @2xl/main:w-auto">
-                <OrganizationQuickInfo
+              </ItemListContent>
+              <ItemStats>
+                <ItemStat
                   icon={Users}
-                  iconClassName="text-sky"
+                  tone="sky"
                   count={org.members}
                   label="member"
                 />
-                <OrganizationQuickInfo
+                <ItemStat
                   icon={Shield}
-                  iconClassName="text-violet"
+                  tone="violet"
                   count={org.roles.length}
                   label="role"
                 />
-                <OrganizationQuickInfo
+                <ItemStat
                   icon={Network}
-                  iconClassName="text-amber"
+                  tone="amber"
                   count={org.scopes}
                   label="scope"
                 />
-                <OrganizationQuickInfo
+                <ItemStat
                   icon={FileText}
-                  iconClassName="text-green"
+                  tone="green"
                   count={org.collections}
                   label="agreement collection"
                 />
-              </div>
+              </ItemStats>
             </Link>
           </Item>
         );

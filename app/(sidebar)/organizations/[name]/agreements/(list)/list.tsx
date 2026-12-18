@@ -16,6 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ItemList } from "@/components/item/item-list";
 import {
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
+import {
   CollectionPermission,
   IAgreementCollection,
   IAgreementCollectionPayload,
@@ -81,11 +87,17 @@ export function AgreementsList({
       <ItemList
         data={collections}
         itemLabel="agreements"
-        empty={{
-          icon: <FileText />,
-          title: "No agreements yet",
-          description: "Agreements of this organization will appear here.",
-        }}
+        empty={
+          <EmptyState>
+            <EmptyStateMedia>
+              <FileText />
+            </EmptyStateMedia>
+            <EmptyStateTitle>No agreements yet</EmptyStateTitle>
+            <EmptyStateDescription>
+              Agreements of this organization will appear here.
+            </EmptyStateDescription>
+          </EmptyState>
+        }
         renderItem={(collection) => {
           const hasVersions = collection.agreementVersions.length > 0;
           const title = collection.displayName || collection.name;

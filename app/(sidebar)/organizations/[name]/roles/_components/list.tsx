@@ -68,7 +68,6 @@ export function RolesList({
   return (
     <>
       <ItemList
-        className="w-full"
         data={roles}
         itemLabel="roles"
         renderItem={(role) => {

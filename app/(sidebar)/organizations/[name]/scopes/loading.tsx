@@ -1,4 +1,4 @@
-import { ItemListSkeleton } from "@/components/item/item-list-skeleton";
+import { ItemListSkeleton } from "@/components/item/item-list";
 
 export default function OrganizationScopesLoading() {
   return <ItemListSkeleton />;

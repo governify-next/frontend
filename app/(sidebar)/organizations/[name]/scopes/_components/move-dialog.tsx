@@ -15,12 +15,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 import { indexScopeTree, ScopeBreadcrumb } from "./breadcrumb";
 import { FolderIcon } from "./folder-icon";
 
@@ -100,17 +99,15 @@ export function MoveScopeDialog({
 
         <div className="flex h-72 flex-col gap-1 overflow-y-auto">
           {rows.length === 0 ? (
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FolderOpen />
-                </EmptyMedia>
-                <EmptyTitle>No subfolders</EmptyTitle>
-                <EmptyDescription>
-                  You can move the folder here or browse to another one.
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <EmptyState>
+              <EmptyStateMedia>
+                <FolderOpen />
+              </EmptyStateMedia>
+              <EmptyStateTitle>No subfolders</EmptyStateTitle>
+              <EmptyStateDescription>
+                You can move the folder here or browse to another one.
+              </EmptyStateDescription>
+            </EmptyState>
           ) : (
             rows.map((row) => (
               <div

@@ -145,7 +145,6 @@ export function MembersList({
   return (
     <>
       <ItemList
-        className="w-full"
         data={members}
         itemLabel="members"
         renderItem={(member) => {

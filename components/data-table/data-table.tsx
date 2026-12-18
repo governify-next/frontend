@@ -18,13 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { Skeleton } from "@/components/ui/skeleton";
 import { DataTablePagination } from "./data-table-pagination";
 import { Pagination } from "@/types/pagination";
 import { usePaginationParams } from "@/hooks/use-pagination-params";
@@ -34,13 +28,13 @@ export function DataTable<TData, TValue>({
   data,
   pagination,
   itemLabel,
-  empty = { title: "No results" },
+  empty,
 }: {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
   pagination?: Pagination;
   itemLabel?: string;
-  empty?: { icon?: React.ReactNode; title: string; description?: string };
+  empty?: React.ReactNode;
 }) {
   const isManualPagination = pagination !== undefined;
   const {
@@ -117,19 +111,40 @@ export function DataTable<TData, TValue>({
           </Table>
         </div>
       ) : (
-        <Empty>
-          <EmptyHeader>
-            {empty.icon && <EmptyMedia variant="icon">{empty.icon}</EmptyMedia>}
-            <EmptyTitle>{empty.title}</EmptyTitle>
-            {empty.description && (
-              <EmptyDescription>{empty.description}</EmptyDescription>
-            )}
-          </EmptyHeader>
-        </Empty>
+        empty
       )}
       {table.getRowCount() > 0 && (
         <DataTablePagination table={table} itemLabel={itemLabel} />
       )}
+    </div>
+  );
+}
+
+export function DataTableSkeleton({ columns }: { columns: number }) {
+  return (
+    <div className="overflow-hidden rounded-md border">
+      <Table>
+        <TableHeader className="sticky top-0 z-10 bg-background">
+          <TableRow>
+            {Array.from({ length: columns }).map((_, index) => (
+              <TableHead key={index}>
+                <Skeleton className="h-3 w-20" />
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {Array.from({ length: 6 }).map((_, rowIndex) => (
+            <TableRow key={rowIndex}>
+              {Array.from({ length: columns }).map((_, columnIndex) => (
+                <TableCell key={columnIndex}>
+                  <Skeleton className="h-4 w-full" />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   );
 }

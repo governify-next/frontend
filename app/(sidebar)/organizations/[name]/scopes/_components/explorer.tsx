@@ -33,12 +33,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+  EmptyState,
+  EmptyStateDescription,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from "@/components/empty/empty-state";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { cn } from "@/lib/utils/cn";
 import { FolderIcon } from "./folder-icon";
@@ -255,18 +254,16 @@ export function ScopesExplorer({
 
           {children.length === 0
             ? !current && (
-                <Empty>
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <Folder />
-                    </EmptyMedia>
-                    <EmptyTitle>No folders yet</EmptyTitle>
-                    <EmptyDescription>
-                      Create your first folder to start managing your
-                      organization.
-                    </EmptyDescription>
-                  </EmptyHeader>
-                </Empty>
+                <EmptyState>
+                  <EmptyStateMedia>
+                    <Folder />
+                  </EmptyStateMedia>
+                  <EmptyStateTitle>No folders yet</EmptyStateTitle>
+                  <EmptyStateDescription>
+                    Create your first folder to start managing your
+                    organization.
+                  </EmptyStateDescription>
+                </EmptyState>
               )
             : groupByType(children).map(([type, nodes]) => (
                 <div key={type} className="flex flex-col gap-2">
