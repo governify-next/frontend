@@ -21,7 +21,7 @@ export function PageHeader({
     <header
       data-slot="page-header"
       className={cn(
-        "flex h-12 shrink-0 items-center gap-2 border-b [&:has(+[data-slot=tabs])]:border-b-0",
+        "flex h-12 shrink-0 items-center gap-2 border-b [&:has(+[data-slot=page-tabs])]:border-b-0",
         className,
       )}
       {...props}
