@@ -6,13 +6,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 
 export function AddMemberDialog({
@@ -42,7 +42,7 @@ export function AddMemberDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <FormDialogContent>
         <DialogHeader>
           <DialogTitle>Add a new member</DialogTitle>
           <DialogDescription>
@@ -58,7 +58,7 @@ export function AddMemberDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
+            <FormFields>
               <form.AppField name="username">
                 {(field) => (
                   <field.TextField
@@ -69,7 +69,7 @@ export function AddMemberDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -83,7 +83,7 @@ export function AddMemberDialog({
             <form.SubmitButton label="Add member" formId="add-member-form" />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

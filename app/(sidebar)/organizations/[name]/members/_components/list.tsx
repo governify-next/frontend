@@ -4,99 +4,27 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
+import { Item, ItemTitle } from "@/components/ui/item";
 import { UserAvatar } from "@/components/avatar/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
   ItemList,
   ItemListActions,
   ItemListActionsSeparator,
+  ItemListContent,
+  ItemListDescription,
+  ItemListMedia,
+  ItemListMeta,
 } from "@/components/item/item-list";
-import { IMembership, IOrganization, IRole } from "@/types/organization";
-import { pluralize } from "@/lib/utils/formatter";
+import { IMembership, IOrganization } from "@/types/organization";
 import {
   removeOrganizationMember,
   updateOrganizationMemberRoles,
 } from "@/data/organizations/actions";
-import { RoleBadge } from "@/components/role/role-badge";
+import { RoleBadges } from "@/components/role/role-badges";
 import { MemberRolesPicker } from "./member-roles-picker";
-
-const rolesVisibility = [
-  { role: "", overflow: "@2xl/main:hidden" },
-  {
-    role: "hidden @2xl/main:inline-flex",
-    overflow: "hidden @2xl/main:inline-flex @3xl/main:hidden",
-  },
-  {
-    role: "hidden @3xl/main:inline-flex",
-    overflow: "hidden @3xl/main:inline-flex",
-  },
-];
-
-function HiddenRolesBadge({
-  roles,
-  className,
-}: {
-  roles: IRole[];
-  className: string;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Badge variant="muted" tabIndex={0} className={className}>
-          <span aria-hidden>+{roles.length}</span>
-          <span className="sr-only">
-            {pluralize(roles.length, "more role")}
-          </span>
-        </Badge>
-      </TooltipTrigger>
-      <TooltipContent>
-        {roles.map((role) => role.name).join(", ")}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
-
-function MemberRolesBadges({ roles }: { roles: IRole[] }) {
-  if (roles.length === 0) {
-    return <span className="text-xs text-muted-foreground">No roles</span>;
-  }
-
-  return (
-    <>
-      {roles.slice(0, rolesVisibility.length).map((role, index) => (
-        <RoleBadge
-          key={role._id}
-          role={role}
-          className={rolesVisibility[index].role}
-        />
-      ))}
-      {rolesVisibility.map(
-        ({ overflow }, index) =>
-          roles.length > index + 1 && (
-            <HiddenRolesBadge
-              key={index}
-              roles={roles.slice(index + 1)}
-              className={overflow}
-            />
-          ),
-      )}
-    </>
-  );
-}
 
 export function MembersList({
   members,
@@ -155,22 +83,26 @@ export function MembersList({
 
           return (
             <Item variant="outline">
-              <ItemMedia className="group-has-data-[slot=item-description]/item:translate-y-0 group-has-data-[slot=item-description]/item:self-center">
+              <ItemListMedia>
                 <UserAvatar name={username} />
-              </ItemMedia>
-              <ItemContent className="min-w-0">
+              </ItemListMedia>
+              <ItemListContent>
                 <ItemTitle>
                   {member.userId.name} {member.userId.surname}
                   {isCreator && <Badge variant="outline">Creator</Badge>}
                 </ItemTitle>
-                <ItemDescription>
+                <ItemListDescription>
                   @{username} · {member.userId.email}
-                </ItemDescription>
-              </ItemContent>
+                </ItemListDescription>
+              </ItemListContent>
               <ItemListActions>
-                <div className="flex items-center gap-2">
-                  <MemberRolesBadges roles={member.roles} />
-                </div>
+                <ItemListMeta hideBelow="xl">
+                  {member.roles.length > 0 ? (
+                    <RoleBadges roles={member.roles} />
+                  ) : (
+                    "No roles"
+                  )}
+                </ItemListMeta>
                 <ItemListActionsSeparator />
                 <MemberRolesPicker
                   member={member}
