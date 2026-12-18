@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useQueryStates } from "nuqs";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/typography/page-title";
 import {
   IAgreementCollection,
   ICollectionPermissions,
@@ -33,9 +34,7 @@ export function AgreementCollectionDetails({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-col gap-2">
-        <h1 className="text-page-title">
-          {collection.displayName || collection.name}
-        </h1>
+        <PageTitle>{collection.displayName || collection.name}</PageTitle>
         <span className="text-description text-muted-foreground">
           {collection.description}
         </span>

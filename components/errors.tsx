@@ -3,6 +3,7 @@ import { Result } from "@/lib/utils/fetcher";
 import { Frown, House, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { PageTitle } from "@/components/typography/page-title";
 import { useRouter } from "next/navigation";
 
 export function ErrorPage<T>({
@@ -18,10 +19,8 @@ export function ErrorPage<T>({
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-background">
       <Frown className="size-15 text-primary" strokeWidth={1.5} />
 
-      <div className="flex flex-col gap-2 items-center">
-        <h2 className="max-w-lg text-center text-page-title">
-          {message}
-        </h2>
+      <div className="flex max-w-lg flex-col items-center gap-2 text-center">
+        <PageTitle>{message}</PageTitle>
         <div className="flex items-center gap-2 max-w-sm">
           <p className="font-mono text-sm text-muted-foreground">
             {result.status}

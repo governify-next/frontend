@@ -7,6 +7,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { PageTitle } from "@/components/typography/page-title";
 import { useAppForm } from "@/components/form";
 import { loginFormSchema } from "@/schemas/auth";
 import { useRouter } from "next/navigation";
@@ -46,7 +47,7 @@ export function LoginUserForm() {
     >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-page-title">Login to your account</h1>
+          <PageTitle>Login to your account</PageTitle>
           <p className="text-description text-balance text-muted-foreground">
             Enter your email below to login to your account
           </p>

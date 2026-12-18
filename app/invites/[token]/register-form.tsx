@@ -1,6 +1,7 @@
 "use client";
 
 import { FieldGroup } from "@/components/ui/field";
+import { PageTitle } from "@/components/typography/page-title";
 import { useAppForm } from "@/components/form";
 import { registerFormSchema } from "@/schemas/auth";
 import { useRouter } from "next/navigation";
@@ -59,7 +60,7 @@ export function RegisterUserForm({
     >
       <FieldGroup className="!gap-6">
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-page-title">Welcome to {appName}</h1>
+          <PageTitle>Welcome to {appName}</PageTitle>
           <p className="text-description text-balance text-muted-foreground">
             Fill in the form below to create your account
           </p>
