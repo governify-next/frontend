@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { Page } from "@/components/page/page";
+import { Page, PageHeader, PageMain } from "@/components/page/page";
 import { PageContent } from "@/components/page/page-content";
-import { BreadcrumbItem, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { UsersAdminActions } from "./_components/admin-actions";
@@ -19,24 +19,23 @@ export default function UsersLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Page
-      breadcrumb={
-        <BreadcrumbItem>
-          <BreadcrumbPage>Users</BreadcrumbPage>
-        </BreadcrumbItem>
-      }
-    >
-      <PageContent
-        title="Users"
-        description="Manage who has access to the platform, adjusting their details, roles and status."
-        actions={
-          <Suspense fallback={<Skeleton className="h-9 w-26" />}>
-            <UsersActions />
-          </Suspense>
-        }
-      >
-        {children}
-      </PageContent>
+    <Page>
+      <PageHeader>
+        <PageBreadcrumb items={[{ type: "page", label: "Users" }]} />
+      </PageHeader>
+      <PageMain>
+        <PageContent
+          title="Users"
+          description="Manage who has access to the platform, adjusting their details, roles and status."
+          actions={
+            <Suspense fallback={<Skeleton className="h-9 w-26" />}>
+              <UsersActions />
+            </Suspense>
+          }
+        >
+          {children}
+        </PageContent>
+      </PageMain>
     </Page>
   );
 }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { Page } from "@/components/page/page";
+import { Page, PageHeader, PageMain } from "@/components/page/page";
 import { PageContent } from "@/components/page/page-content";
-import { BreadcrumbItem, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SystemRole } from "@/types/user";
@@ -22,24 +22,23 @@ export default function OrganizationsListLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Page
-      breadcrumb={
-        <BreadcrumbItem>
-          <BreadcrumbPage>Organizations</BreadcrumbPage>
-        </BreadcrumbItem>
-      }
-    >
-      <PageContent
-        title="Organizations"
-        description="Browse organizations and choose one to see its details."
-        actions={
-          <Suspense fallback={<Skeleton className="h-9 w-38" />}>
-            <OrganizationsActions />
-          </Suspense>
-        }
-      >
-        {children}
-      </PageContent>
+    <Page>
+      <PageHeader>
+        <PageBreadcrumb items={[{ type: "page", label: "Organizations" }]} />
+      </PageHeader>
+      <PageMain>
+        <PageContent
+          title="Organizations"
+          description="Browse organizations and choose one to see its details."
+          actions={
+            <Suspense fallback={<Skeleton className="h-9 w-38" />}>
+              <OrganizationsActions />
+            </Suspense>
+          }
+        >
+          {children}
+        </PageContent>
+      </PageMain>
     </Page>
   );
 }

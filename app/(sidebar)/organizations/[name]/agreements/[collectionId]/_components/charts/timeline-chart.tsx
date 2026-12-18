@@ -468,7 +468,7 @@ function EvidencesPopover({
   }, [member.stateId, getState]);
 
   useLayoutEffect(() => {
-    const container = anchorRef.current?.closest("[data-slot=page-content]");
+    const container = anchorRef.current?.closest("[data-slot=page-main]");
     if (!anchorRef.current || !container) return;
     const cardBottom =
       anchorRef.current.getBoundingClientRect().bottom - // chart bottom position relative to the current window

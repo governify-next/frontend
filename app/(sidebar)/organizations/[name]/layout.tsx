@@ -1,11 +1,5 @@
-import Link from "next/link";
-import { Page } from "@/components/page/page";
-import {
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { Page, PageHeader, PageMain } from "@/components/page/page";
+import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
 import { getOrganization } from "@/data/organizations/fetch";
 import { OrganizationTabsNav } from "./tabs-nav";
 import { ErrorPage } from "@/components/errors";
@@ -48,23 +42,17 @@ export default async function OrganizationLayout({
   const isAdmin = adminResult.data.isAdmin;
 
   return (
-    <Page
-      breadcrumb={
-        <>
-          <BreadcrumbItem className="hidden md:block">
-            <BreadcrumbLink asChild>
-              <Link href="/organizations">Organizations</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator className="hidden md:block" />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </>
-      }
-      subheader={<OrganizationTabsNav orgName={name} isAdmin={isAdmin} />}
-    >
-      {children}
+    <Page>
+      <PageHeader>
+        <PageBreadcrumb
+          items={[
+            { type: "link", label: "Organizations", href: "/organizations" },
+            { type: "page", label: title },
+          ]}
+        />
+      </PageHeader>
+      <OrganizationTabsNav orgName={name} isAdmin={isAdmin} />
+      <PageMain>{children}</PageMain>
     </Page>
   );
 }
