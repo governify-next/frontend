@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { Page, PageHeader, PageMain } from "@/components/page/page";
 import { PageContent } from "@/components/page/page-content";
 import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Plus } from "lucide-react";
+import { ButtonSkeleton } from "@/components/button-skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { UsersAdminActions } from "./_components/admin-actions";
 
@@ -28,7 +29,14 @@ export default function UsersLayout({
           title="Users"
           description="Manage who has access to the platform, adjusting their details, roles and status."
           actions={
-            <Suspense fallback={<Skeleton className="h-9 w-26" />}>
+            <Suspense
+              fallback={
+                <ButtonSkeleton>
+                  <Plus />
+                  New user
+                </ButtonSkeleton>
+              }
+            >
               <UsersActions />
             </Suspense>
           }
