@@ -17,12 +17,14 @@ const itemAccentVariants = cva("absolute inset-y-0 left-0 w-1", {
 export function ItemAccent({
   color,
   tone,
+  label,
   className,
   children,
   ...props
 }: Omit<React.ComponentProps<typeof Item>, "asChild" | "color"> &
   VariantProps<typeof itemAccentVariants> & {
     color?: string;
+    label?: string;
   }) {
   return (
     <Item
@@ -36,6 +38,7 @@ export function ItemAccent({
         className={itemAccentVariants({ tone })}
         style={color ? { backgroundColor: color } : undefined}
       />
+      {label && <span className="sr-only">{label}</span>}
       {children}
     </Item>
   );

@@ -6,13 +6,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 
 export function CreateAgreementDialog({
@@ -44,7 +44,7 @@ export function CreateAgreementDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Create a new agreement</DialogTitle>
           <DialogDescription>
@@ -60,7 +60,7 @@ export function CreateAgreementDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
+            <FormFields>
               <form.AppField name="name">
                 {(field) => (
                   <field.TextField
@@ -90,7 +90,7 @@ export function CreateAgreementDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -107,7 +107,7 @@ export function CreateAgreementDialog({
             />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

@@ -6,13 +6,13 @@ import {
   Dialog,
   DialogBody,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup } from "@/components/ui/field";
+import { FormDialogContent } from "@/components/form/form-dialog";
+import { FormFields } from "@/components/form/form-fields";
 import { Button } from "@/components/ui/button";
 
 export function EditAgreementDialog({
@@ -45,7 +45,7 @@ export function EditAgreementDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <FormDialogContent size="lg">
         <DialogHeader>
           <DialogTitle>Edit agreement</DialogTitle>
           <DialogDescription>
@@ -61,7 +61,7 @@ export function EditAgreementDialog({
               form.handleSubmit();
             }}
           >
-            <FieldGroup className="gap-5">
+            <FormFields>
               <form.AppField name="name">
                 {(field) => (
                   <field.TextField
@@ -91,7 +91,7 @@ export function EditAgreementDialog({
                   />
                 )}
               </form.AppField>
-            </FieldGroup>
+            </FormFields>
           </form>
         </DialogBody>
 
@@ -106,7 +106,7 @@ export function EditAgreementDialog({
             />
           </form.AppForm>
         </DialogFooter>
-      </DialogContent>
+      </FormDialogContent>
     </Dialog>
   );
 }

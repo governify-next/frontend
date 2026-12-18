@@ -1,5 +1,7 @@
 "use client";
 import { Fragment } from "react";
+import Link from "next/link";
+import { cva, type VariantProps } from "class-variance-authority";
 import {
   useReactTable,
   getCoreRowModel,
@@ -74,7 +76,7 @@ export function ItemList<T>({
       className={cn("flex flex-col gap-4", className)}
       {...props}
     >
-      <ItemGroup>
+      <ItemGroup className="*:has-[[data-slot=item-list-link]]:relative *:has-[[data-slot=item-list-link]:focus-visible]:border-ring *:has-[[data-slot=item-list-link]:focus-visible]:ring-[3px] *:has-[[data-slot=item-list-link]:focus-visible]:ring-ring/50">
         {rows.length ? (
           rows.map((row) => (
             <Fragment key={row.id}>{renderItem(row.original as T)}</Fragment>
@@ -125,7 +127,45 @@ export function ItemListActions({
   className,
   ...props
 }: React.ComponentProps<typeof ItemActions>) {
-  return <ItemActions className={cn("gap-1", className)} {...props} />;
+  return <ItemActions className={cn("relative gap-1", className)} {...props} />;
+}
+
+export function ItemListLink({
+  className,
+  ...props
+}: React.ComponentProps<typeof Link>) {
+  return (
+    <Link
+      data-slot="item-list-link"
+      className={cn("outline-none after:absolute after:inset-0", className)}
+      {...props}
+    />
+  );
+}
+
+const itemListMetaVariants = cva("text-xs text-muted-foreground", {
+  variants: {
+    hideBelow: {
+      sm: "@max-sm/main:hidden",
+      xl: "@max-xl/main:hidden",
+    },
+  },
+});
+
+export function ItemListMeta({
+  hideBelow,
+  className,
+  ...props
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof itemListMetaVariants>) {
+  return (
+    <div
+      data-slot="item-list-meta"
+      data-hide-below={hideBelow ?? undefined}
+      className={cn(itemListMetaVariants({ hideBelow }), className)}
+      {...props}
+    />
+  );
 }
 
 export function ItemListActionsSeparator({
@@ -136,7 +176,7 @@ export function ItemListActionsSeparator({
     <Separator
       orientation="vertical"
       className={cn(
-        "mx-2 data-vertical:h-5 data-vertical:self-center",
+        "mx-2 data-vertical:h-5 data-vertical:self-center [[data-slot=item-list-meta][data-hide-below=sm]+&]:@max-sm/main:hidden [[data-slot=item-list-meta][data-hide-below=xl]+&]:@max-xl/main:hidden",
         className,
       )}
       {...props}

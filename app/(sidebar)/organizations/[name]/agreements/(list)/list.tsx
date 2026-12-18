@@ -4,17 +4,20 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FileText, Pencil, Play, Plus, Square } from "lucide-react";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
-} from "@/components/ui/item";
+import { ItemTitle } from "@/components/ui/item";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { ItemList } from "@/components/item/item-list";
+import { ItemAccent } from "@/components/item/item-accent";
+import { ItemLegend, ItemLegendItem } from "@/components/item/item-legend";
+import {
+  ItemList,
+  ItemListActions,
+  ItemListActionsSeparator,
+  ItemListContent,
+  ItemListDescription,
+  ItemListLink,
+  ItemListMeta,
+} from "@/components/item/item-list";
 import {
   EmptyState,
   EmptyStateDescription,
@@ -28,28 +31,9 @@ import {
   IAgreementCollectionWithActions,
 } from "@/types/agreement";
 import { updateAgreementCollection } from "@/data/agreements/actions";
-import { cn } from "@/lib/utils/cn";
 import { useTrackingToggle } from "@/hooks/use-tracking-toggle";
 import { EditAgreementDialog } from "./_components/edit-form";
 import { serializeNewVersionSearchParams } from "../[collectionId]/new-version/search-params";
-
-const trackingColor = (active: boolean) =>
-  active ? "bg-success" : "bg-muted-foreground/30";
-
-function TrackingLegend() {
-  return (
-    <div className="flex justify-end gap-4 text-xs text-muted-foreground">
-      <span className="flex items-center gap-1.5">
-        <span className={cn("h-3 w-1 rounded-full", trackingColor(true))} />
-        Auto-tracking
-      </span>
-      <span className="flex items-center gap-1.5">
-        <span className={cn("h-3 w-1 rounded-full", trackingColor(false))} />
-        Not tracking
-      </span>
-    </div>
-  );
-}
 
 export function AgreementsList({
   orgName,
@@ -82,8 +66,13 @@ export function AgreementsList({
   };
 
   return (
-    <div className="flex w-full flex-col gap-2">
-      {collections.length > 0 && <TrackingLegend />}
+    <>
+      {collections.length > 0 && (
+        <ItemLegend>
+          <ItemLegendItem tone="success">Auto-tracking</ItemLegendItem>
+          <ItemLegendItem tone="muted">Not tracking</ItemLegendItem>
+        </ItemLegend>
+      )}
       <ItemList
         data={collections}
         itemLabel="agreements"
@@ -110,43 +99,34 @@ export function AgreementsList({
             canToggleTracking(collection, auditableVersion);
 
           return (
-            <Item
-              variant="outline"
-              className="relative overflow-hidden pl-5 has-[a:focus-visible]:border-ring has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring/50"
+            <ItemAccent
+              tone={collection.autoTracking ? "success" : "muted"}
+              label={
+                collection.autoTracking
+                  ? "Automatic monitoring active"
+                  : "Automatic monitoring inactive"
+              }
             >
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-y-0 left-0 w-1",
-                  trackingColor(collection.autoTracking),
-                )}
-              />
-              <ItemContent className="min-w-0">
+              <ItemListContent>
                 <ItemTitle>
                   {hasVersions ? (
-                    <Link
+                    <ItemListLink
                       href={`/organizations/${orgName}/agreements/${collection._id}`}
-                      className="outline-none after:absolute after:inset-0"
                     >
                       {title}
-                    </Link>
+                    </ItemListLink>
                   ) : (
                     title
                   )}
                 </ItemTitle>
                 {collection.description && (
-                  <ItemDescription className="break-words">
+                  <ItemListDescription>
                     {collection.description}
-                  </ItemDescription>
+                  </ItemListDescription>
                 )}
-                <span className="sr-only">
-                  {collection.autoTracking
-                    ? "Automatic monitoring active"
-                    : "Automatic monitoring inactive"}
-                </span>
-              </ItemContent>
-              <ItemActions className="relative gap-1">
-                <div className="hidden text-xs text-muted-foreground @sm/main:block">
+              </ItemListContent>
+              <ItemListActions>
+                <ItemListMeta hideBelow="xl">
                   {collection.auditableVersionNumber !== null && (
                     <Badge variant="muted">
                       v{collection.auditableVersionNumber}
@@ -154,11 +134,8 @@ export function AgreementsList({
                   )}
                   {collection.auditableVersionNumber === null &&
                     (hasVersions ? "No active version" : "No versions yet")}
-                </div>
-                <Separator
-                  orientation="vertical"
-                  className="mx-2 hidden data-vertical:h-5 data-vertical:self-center @sm/main:block"
-                />
+                </ItemListMeta>
+                <ItemListActionsSeparator />
                 {collection.allowedActions[CollectionPermission.EDIT] && (
                   <Button
                     variant="warning"
@@ -220,8 +197,8 @@ export function AgreementsList({
                     <Plus />
                   </Link>
                 </Button>
-              </ItemActions>
-            </Item>
+              </ItemListActions>
+            </ItemAccent>
           );
         }}
       />
@@ -233,6 +210,6 @@ export function AgreementsList({
           onAgreementChange={handleAgreementEdit}
         />
       )}
-    </div>
+    </>
   );
 }

@@ -16,6 +16,7 @@ import {
   ItemListActionsSeparator,
   ItemListContent,
   ItemListDescription,
+  ItemListMeta,
 } from "@/components/item/item-list";
 import { IRole, IRolePayload } from "@/types/organization";
 import {
@@ -87,12 +88,14 @@ export function RolesList({
                 )}
               </ItemListContent>
               <ItemListActions>
-                <ItemCount
-                  icon={Users}
-                  tone="sky"
-                  count={role.members}
-                  label="member"
-                />
+                <ItemListMeta hideBelow="sm">
+                  <ItemCount
+                    icon={Users}
+                    tone="sky"
+                    count={role.members}
+                    label="member"
+                  />
+                </ItemListMeta>
                 <ItemListActionsSeparator />
                 <Button
                   variant="warning"
