@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { SystemRole } from "@/types/user";
 import { Skeleton } from "@/components/ui/skeleton";
 import * as React from "react";
@@ -14,13 +15,16 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarProvider,
 } from "@/components/ui/sidebar";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ErrorPage } from "../errors";
 import { bootEnv } from "@/lib/bootConfig";
+import { cn } from "@/lib/utils/cn";
 
 const data = {
   navItems: [
@@ -39,9 +43,25 @@ const data = {
   ],
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export async function AppSidebarProvider(
+  props: React.ComponentProps<typeof SidebarProvider>,
+) {
+  const cookieStore = await cookies();
+
   return (
-    <Sidebar {...props}>
+    <SidebarProvider
+      defaultOpen={cookieStore.get("sidebar_state")?.value !== "false"}
+      {...props}
+    />
+  );
+}
+
+export function AppSidebar({
+  variant = "inset",
+  ...props
+}: React.ComponentProps<typeof Sidebar>) {
+  return (
+    <Sidebar variant={variant} {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -66,6 +86,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarUserSection />
       </Suspense>
     </Sidebar>
+  );
+}
+
+export function AppSidebarInset({
+  className,
+  ...props
+}: React.ComponentProps<typeof SidebarInset>) {
+  return (
+    <SidebarInset
+      className={cn(
+        "h-svh overflow-hidden md:peer-data-[variant=inset]:h-[calc(100svh-(--spacing(4)))]",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
