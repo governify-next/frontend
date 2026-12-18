@@ -1,5 +1,9 @@
 import { Page, PageHeader, PageMain } from "@/components/page/page";
-import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
+import {
+  PageBreadcrumb,
+  PageBreadcrumbLink,
+  PageBreadcrumbCurrent,
+} from "@/components/page/page-breadcrumb";
 import { PageTab, PageTabLabel, PageTabs } from "@/components/page/page-tabs";
 import { FileText, Network, Settings, Shield, Users } from "lucide-react";
 import { getOrganization } from "@/data/organizations/fetch";
@@ -45,12 +49,12 @@ export default async function OrganizationLayout({
   return (
     <Page>
       <PageHeader>
-        <PageBreadcrumb
-          items={[
-            { type: "link", label: "Organizations", href: "/organizations" },
-            { type: "page", label: title },
-          ]}
-        />
+        <PageBreadcrumb>
+          <PageBreadcrumbLink href="/organizations">
+            Organizations
+          </PageBreadcrumbLink>
+          <PageBreadcrumbCurrent>{title}</PageBreadcrumbCurrent>
+        </PageBreadcrumb>
       </PageHeader>
       <PageTabs aria-label="Organization sections">
         <PageTab href={`/organizations/${name}/scopes`}>

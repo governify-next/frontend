@@ -8,7 +8,10 @@ import {
   PageHeading,
   PageTitle,
 } from "@/components/page/page-content";
-import { PageBreadcrumb } from "@/components/page/page-breadcrumb";
+import {
+  PageBreadcrumb,
+  PageBreadcrumbCurrent,
+} from "@/components/page/page-breadcrumb";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SystemRole } from "@/types/user";
 import { OrganizationsAdminActions } from "./_components/admin-actions";
@@ -30,7 +33,9 @@ export default function OrganizationsListLayout({
   return (
     <Page>
       <PageHeader>
-        <PageBreadcrumb items={[{ type: "page", label: "Organizations" }]} />
+        <PageBreadcrumb>
+          <PageBreadcrumbCurrent>Organizations</PageBreadcrumbCurrent>
+        </PageBreadcrumb>
       </PageHeader>
       <PageMain>
         <PageContent>
