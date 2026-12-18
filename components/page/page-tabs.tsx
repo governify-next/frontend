@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useIsActive } from "@/hooks/use-is-active";
 import { cn } from "@/lib/utils/cn";
 
 export function PageTabs({
@@ -27,8 +27,7 @@ export function PageTab({
   className,
   ...props
 }: React.ComponentProps<typeof Link> & { href: string }) {
-  const pathname = usePathname();
-  const isActive = pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = useIsActive(href);
 
   return (
     <Link

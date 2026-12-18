@@ -1,19 +1,15 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { SystemRole } from "@/types/user";
-import { Skeleton } from "@/components/ui/skeleton";
-import * as React from "react";
 import { Suspense } from "react";
 import { Command, LayoutGrid, Users } from "lucide-react";
 
-import { NavItems } from "@/components/sidebar/nav-items";
-import { NavUser } from "@/components/sidebar/nav-user";
+import { ErrorPage } from "@/components/errors";
+import { NavItems, NavItemsSkeleton } from "@/components/sidebar/nav-items";
+import { NavUser, NavUserSkeleton } from "@/components/sidebar/nav-user";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
@@ -22,26 +18,9 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { getCurrentUser } from "@/lib/auth/session";
-import { ErrorPage } from "../errors";
 import { bootEnv } from "@/lib/bootConfig";
 import { cn } from "@/lib/utils/cn";
-
-const data = {
-  navItems: [
-    {
-      title: "Organizations",
-      url: "/organizations",
-      icon: <LayoutGrid />,
-      roles: [SystemRole.USER, SystemRole.ADMIN, SystemRole.SUPERADMIN],
-    },
-    {
-      title: "Users",
-      url: "/users",
-      icon: <Users />,
-      roles: [SystemRole.ADMIN, SystemRole.SUPERADMIN],
-    },
-  ],
-};
+import { SystemRole } from "@/types/user";
 
 export async function AppSidebarProvider(
   props: React.ComponentProps<typeof SidebarProvider>,
@@ -121,9 +100,20 @@ async function SidebarUserSection() {
     <>
       <SidebarContent>
         <NavItems
-          items={data.navItems.filter((item) =>
-            item.roles.includes(user.systemRole),
-          )}
+          items={[
+            {
+              title: "Organizations",
+              url: "/organizations",
+              icon: <LayoutGrid />,
+              roles: [SystemRole.USER, SystemRole.ADMIN, SystemRole.SUPERADMIN],
+            },
+            {
+              title: "Users",
+              url: "/users",
+              icon: <Users />,
+              roles: [SystemRole.ADMIN, SystemRole.SUPERADMIN],
+            },
+          ].filter((item) => item.roles.includes(user.systemRole))}
         />
       </SidebarContent>
       <SidebarFooter>
@@ -137,33 +127,10 @@ function SidebarUserSectionSkeleton() {
   return (
     <>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {Array.from({ length: 2 }).map((_, index) => (
-                <SidebarMenuItem key={index}>
-                  <div className="flex h-9 items-center gap-2 p-2">
-                    <Skeleton className="size-5 shrink-0 rounded-md" />
-                    <Skeleton className="h-5 w-28" />
-                  </div>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <NavItemsSkeleton />
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg">
-              <Skeleton className="h-8 w-8 shrink-0 rounded-lg" />
-              <div className="grid flex-1 gap-1">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-3 w-32" />
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <NavUserSkeleton />
       </SidebarFooter>
     </>
   );
