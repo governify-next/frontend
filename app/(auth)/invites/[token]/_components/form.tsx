@@ -1,20 +1,13 @@
 "use client";
 
 import { FieldGroup } from "@/components/ui/field";
-import { PageTitle } from "@/components/page/page-content";
 import { useAppForm } from "@/components/form";
 import { registerFormSchema } from "@/schemas/auth";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { registerInOrganizationAction } from "@/data/auth/actions";
 
-export function RegisterUserForm({
-  token,
-  appName,
-}: {
-  token: string;
-  appName: string;
-}) {
+export function RegisterForm({ token }: { token: string }) {
   const router = useRouter();
   const form = useAppForm({
     defaultValues: {
@@ -51,21 +44,13 @@ export function RegisterUserForm({
 
   return (
     <form
-      className="flex flex-col gap-6"
-      id="register-user-form"
-      onSubmit={(e) => {
-        e.preventDefault();
+      id="register-form"
+      onSubmit={(event) => {
+        event.preventDefault();
         form.handleSubmit();
       }}
     >
-      <FieldGroup className="!gap-6">
-        <div className="flex flex-col items-center gap-1 text-center">
-          <PageTitle>Welcome to {appName}</PageTitle>
-          <p className="text-description text-balance text-muted-foreground">
-            Fill in the form below to create your account
-          </p>
-        </div>
-
+      <FieldGroup>
         <form.AppField name="username">
           {(field) => (
             <field.TextField
@@ -132,10 +117,7 @@ export function RegisterUserForm({
         </form.AppField>
 
         <form.AppForm>
-          <form.SubmitButton
-            label="Create Account"
-            formId="register-user-form"
-          />
+          <form.SubmitButton label="Create Account" formId="register-form" />
         </form.AppForm>
       </FieldGroup>
     </form>
