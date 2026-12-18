@@ -13,13 +13,11 @@ export function FilterDropdown<T extends string>({
   value,
   options,
   onSelect,
-  contentClassName,
 }: {
   allLabel: string;
   value: T | null;
   options: Option<T>[];
   onSelect: (value: T | null) => void;
-  contentClassName?: string;
 }) {
   const items = [{ value: null, label: allLabel }, ...options];
   const current = items.find((item) => item.value === value) ?? items[0];
@@ -32,7 +30,7 @@ export function FilterDropdown<T extends string>({
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className={contentClassName}>
+      <DropdownMenuContent align="start" className="w-40">
         {items.map((item) => {
           const selected = item === current;
 
